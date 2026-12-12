@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://www.privatehirelimousine.com/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://www.privatehirelimousine.com/"><meta property="og:site_name" content="Private Hire Limousine"><meta property="og:image" content="https://www.privatehirelimousine.com/images/hero-new.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://www.privatehirelimousine.com/images/hero-new.webp"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preload" as="image" href="/images/hero-new.webp" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","@id":"https://www.privatehirelimousine.com/#business","name":"Private Hire Limousine","url":"https://www.privatehirelimousine.com/","telephone":"+971508361599","email":"contact@privatehirelimousine.com","image":"https://www.privatehirelimousine.com/images/hero-new.webp","description":"Private limousine and chauffeur service in Abu Dhabi and Dubai, offering airport transfers, hourly hire, city tours, business travel and intercity journeys by quotation.","areaServed":[{"@type":"City","name":"Abu Dhabi"},{"@type":"City","name":"Dubai"}],"openingHours":"Mo-Su 00:00-23:59","priceRange":"AED 99-149 per hour","knowsLanguage":"en"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my booking confirmed when I submit the form?","acceptedAnswer":{"@type":"Answer","text":"No. The form sends an enquiry. A booking is confirmed only when we reply with a quotation and you accept it."}},{"@type":"Question","name":"Which areas do you serve?","acceptedAnswer":{"@type":"Answer","text":"Abu Dhabi and Dubai, 24 hours a day, 7 days a week."}},{"@type":"Question","name":"How do airport pickups work?","acceptedAnswer":{"@type":"Answer","text":"Add your flight number in the form so your chauffeur can track arrival. We are an independent company with no official airport affiliation."}},{"@type":"Question","name":"How is the price set?","acceptedAnswer":{"@type":"Answer","text":"Hourly rates are shown in the quote form: Sedan 99, SUV 119, and GMC Yukon / Van XL 149 AED per hour. You receive a written quotation before you confirm, and it may differ for extra stops, waiting time or special requests."}},{"@type":"Question","name":"Can I request a child seat?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose a child seat in the form under More details, or tell us when you enquire. Availability is confirmed in your quotation."}},{"@type":"Question","name":"Can I change or cancel?","acceptedAnswer":{"@type":"Answer","text":"Contact us as early as possible. Any cancellation terms are confirmed in your written quotation."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is my booking confirmed when I submit the form?","acceptedAnswer":{"@type":"Answer","text":"No. The form sends an enquiry. A booking is confirmed only when we reply with a quotation and you accept it."}},{"@type":"Question","name":"Which areas do you serve?","acceptedAnswer":{"@type":"Answer","text":"Abu Dhabi and Dubai, 24 hours a day, 7 days a week."}},{"@type":"Question","name":"How do airport pickups work?","acceptedAnswer":{"@type":"Answer","text":"Share your flight number on WhatsApp for airport pickups. We are an independent company with no official airport affiliation."}},{"@type":"Question","name":"How is the price set?","acceptedAnswer":{"@type":"Answer","text":"Your price depends on the route, vehicle and service duration. We send a quotation for approval before confirming your booking."}},{"@type":"Question","name":"Can I request a child seat?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tell us on WhatsApp when you enquire. Availability is confirmed in your quotation."}},{"@type":"Question","name":"Can I change or cancel?","acceptedAnswer":{"@type":"Answer","text":"Contact us as early as possible. Any cancellation terms are confirmed in your written quotation."}}]}</script>
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,31 +125,22 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 <div class="card" id="book">
 <h2 style="font-size:2rem">Request a Quote</h2>
 <p class="note">Choose your car and hours to see the hourly price. This sends an enquiry, not an instant booking. We confirm availability by reply.</p>
-<form id="f" novalidate>
-<input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-<label for="pickup">Pickup location *</label><input id="pickup" name="Pickup" required autocomplete="off" placeholder="e.g. Abu Dhabi International Airport">
-<div class="err" data-for="pickup"></div>
-<label for="drop">Drop-off location *</label><input id="drop" name="Drop-off" required autocomplete="off">
-<div class="err" data-for="drop"></div>
-<div class="mode" role="radiogroup" aria-label="Trip type"><label><input type="radio" name="Trip" value="Hourly hire" checked> Hourly hire</label><label><input type="radio" name="Trip" value="One-way transfer"> One-way transfer</label></div>
-<label id="vl">Choose your car *</label>
-<div class="veh" role="radiogroup" aria-labelledby="vl">
-<label><span><input type="radio" name="Car" value="Sedan" data-rate="99" checked>Sedan</span><b>99 AED/hr</b></label>
-<label><span><input type="radio" name="Car" value="SUV" data-rate="119">SUV</span><b>119 AED/hr</b></label>
-<label><span><input type="radio" name="Car" value="GMC Yukon / Van XL" data-rate="149">GMC Yukon / Van XL</span><b>149 AED/hr</b></label></div>
-<div id="hourlyBox"><label for="hours">Hours *</label><select id="hours" name="Hours"></select>
-<div class="total" aria-live="polite"><span id="calc"></span><strong id="total"></strong></div></div>
-<div class="xnote" id="xferBox" hidden><strong>Fixed price for your route</strong>Airport, hotel and city transfers are not charged by the hour. We reply with one fixed price.</div>
-<div class="row"><div><label for="date">Pickup date</label><input id="date" name="Date" type="date"></div><div><label for="time">Pickup time</label><input id="time" name="Time" type="time"></div></div>
-<label for="name">Your name *</label><input id="name" name="Name" required autocomplete="name"><div class="err" data-for="name"></div>
-<div class="row"><div><label for="cc">Country code</label><select id="cc" name="CC" autocomplete="tel-country-code"><option>+971</option><option>+44</option><option>+1</option><option>+91</option><option>+92</option><option>+49</option><option>+33</option><option>+7</option><option>+86</option><option>+966</option></select></div>
-<div><label for="phone">Phone *</label><input id="phone" name="Phone" type="tel" inputmode="tel" required autocomplete="tel-national" placeholder="50 123 4567"><div class="err" data-for="phone"></div></div></div>
-<label for="email">Email (optional)</label><input id="email" name="Email" type="email" inputmode="email" autocomplete="email"><div class="err" data-for="email"></div>
-
-<details><summary>More details (optional)</summary><label for="pax">Passengers</label><select id="pax" name="Passengers"></select><label for="lug">Luggage</label><select id="lug" name="Luggage"><option>No luggage</option><option>1–2 bags</option><option>3–4 bags</option><option>5+ bags</option></select><label for="flight">Flight number (airport pickups)</label><input id="flight" name="Flight" placeholder="e.g. EY 101"><label for="seat">Child seat</label><select id="seat" name="ChildSeat"><option>Not needed</option><option>Baby seat</option><option>Child seat</option><option>Booster seat</option></select><label for="req">Additional requests</label><textarea id="req" name="Requests" rows="3"></textarea></details>
-<div class="mode" role="radiogroup" aria-label="Send enquiry by"><label><input type="radio" name="via" value="form" checked> Send to us directly</label><label><input type="radio" name="via" value="wa"> WhatsApp</label><label><input type="radio" name="via" value="mail"> Email</label></div>
-<button class="btn" type="submit" style="width:100%">Send enquiry</button>
-<div class="status" id="status" role="status" aria-live="polite"></div>
+<form id="quoteForm">
+<label for="pickup">Pickup location *</label>
+<input id="pickup" name="Pickup" required autocomplete="off" placeholder="e.g. Abu Dhabi Airport">
+<label for="drop">Destination *</label>
+<input id="drop" name="Destination" required autocomplete="off" placeholder="Where are you going?">
+<div class="row">
+<div><label for="date">Pickup date *</label><input id="date" name="Date" type="date" required></div>
+<div><label for="time">Pickup time *</label><input id="time" name="Time" type="time" required></div>
+</div>
+<label for="pax">Passengers *</label>
+<select id="pax" name="Passengers" required>
+<option value="">Select passengers</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option>
+</select>
+<p class="note">Vehicle and price can be discussed on WhatsApp. Your enquiry is not a confirmed booking.</p>
+<button class="btn" type="submit" style="width:100%">Get My Quote on WhatsApp</button>
+<p class="status" id="quoteStatus" role="status" aria-live="polite"></p>
 </form></div>
 </div></section>
 
@@ -227,38 +218,24 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 <a class="wa" id="waFloat" href="https://wa.me/971508361599?text=Hello%2C%20I%20would%20like%20a%20chauffeur%20quotation.%0A%0APickup%3A%20%0ADestination%3A%20%0ADate%20and%20pickup%20time%3A%20%0APassengers%3A%20%0AVehicle%20preference%3A%20%0ALuggage%20or%20special%20requests%3A" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16.02 3.2A12.7 12.7 0 0 0 5.08 22.34L3.3 28.8l6.62-1.73A12.7 12.7 0 1 0 16.02 3.2Zm0 23.08c-1.98 0-3.92-.53-5.62-1.54l-.4-.24-3.93 1.03 1.05-3.83-.26-.42a10.42 10.42 0 1 1 9.16 5Zm5.72-7.8c-.31-.16-1.84-.91-2.13-1.01-.29-.1-.5-.16-.71.16-.21.31-.81 1.01-.99 1.22-.18.21-.36.24-.67.08-.31-.16-1.31-.48-2.49-1.53-.92-.82-1.54-1.84-1.72-2.15-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.71-1.7-.97-2.33-.26-.61-.52-.53-.71-.54h-.6c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.13 3.03 1.28 3.24c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.52 1.8.66.76.24 1.45.21 2 .13.61-.09 1.84-.75 2.1-1.48.26-.73.26-1.35.18-1.48-.08-.13-.29-.21-.6-.37Z"/></svg></a>
 
 <script>
-const CONFIG={whatsapp:"971508361599",phoneTel:"+971508361599",phoneShow:"+971 50 836 1599",email:"contact@privatehirelimousine.com",hours:"24 hours, 7 days a week",formKey:"eeff9eb6-6a54-4107-9532-eb0dcae132da",licence:""};
-if(CONFIG.licence){$l=document.getElementById("lic");$l.textContent=CONFIG.licence;$l.hidden=false}
-const $=s=>document.querySelector(s);
+const CONFIG={whatsapp:"971508361599",phoneTel:"+971508361599",phoneShow:"+971 50 836 1599",email:"contact@privatehirelimousine.com",hours:"24 hours, 7 days a week"};
 document.querySelectorAll("[data-c]").forEach(e=>e.textContent=CONFIG[e.dataset.c]);
 const waLink="https://wa.me/"+CONFIG.whatsapp;
-$("#tourWa").href=waLink+"?text="+encodeURIComponent("Hello, I would like to book the Abu Dhabi Full Day Tour (799 AED, up to 8 hours).");
-$("#tourWa2").href=waLink+"?text="+encodeURIComponent("Hello, I would like to book the Dubai Full Day Tour (819 AED, up to 8 hours).");
-const generalWaMessage="Hello, I would like a chauffeur quotation.\n\nPickup: \nDestination: \nDate and pickup time: \nPassengers: \nVehicle preference: \nLuggage or special requests:";
-["waBtn","waFloat"].forEach(i=>$("#"+i).href=waLink+"?text="+encodeURIComponent(generalWaMessage));$("#callBtn").href="tel:"+CONFIG.phoneTel;
-$("#pax").innerHTML=[1,2,3,4,5,6,"7+ (group transfer)"].map(n=>`<option>${n}</option>`).join("");
-$("#date").min=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
-const H=$("#hours");for(let i=1;i<=12;i++)H.add(new Option(i+(i===1?" hour":" hours"),i));H.value=3;
-const car=()=>document.querySelector('input[name="Car"]:checked');
-const calc=()=>{const v=car(),n=+H.value,t=+v.dataset.rate*n;$("#calc").textContent=v.value+" × "+n+(n===1?" hr":" hrs");$("#total").textContent=t.toLocaleString("en-US")+" AED";return t};
-const tripMode=()=>{const x=document.querySelector('input[name="Trip"]:checked').value==="One-way transfer";$("#f").classList.toggle("xfer",x);$("#hourlyBox").hidden=x;$("#xferBox").hidden=!x};
-$("#f").addEventListener("change",()=>{calc();tripMode()});calc();tripMode();
-$("#f").addEventListener("submit",e=>{e.preventDefault();
-const f=e.target,st=$("#status");st.className="status";let bad=null;
-const msg={pickup:"Enter a pickup location.",drop:"Enter a drop-off location.",name:"Enter your name.",phone:"Enter a phone number with 6 or more digits.",email:"Enter a valid email address or leave it empty."};
-Object.keys(msg).forEach(k=>{const el=$("#"+k);let ok=el.value.trim()!=="";
-if(k==="phone")ok=el.value.replace(/\D/g,"").length>=6;
-if(k==="email")ok=el.value.trim()===""||/^\S+@\S+\.\S+$/.test(el.value.trim());
-el.setAttribute("aria-invalid",!ok);document.querySelector(`[data-for=${k}]`).textContent=ok?"":msg[k];if(!ok&&!bad)bad=el});
-if(bad){bad.focus();st.className="status bad";st.textContent="Please fix the highlighted fields.";return}
-const d=new FormData(f);
-const t=calc(),x=d.get("Trip")==="One-way transfer";
-const body=["Quote enquiry (not a confirmed booking)","Pickup: "+d.get("Pickup"),"Drop-off: "+d.get("Drop-off"),"Trip type: "+d.get("Trip"),"Car: "+d.get("Car")+(x?"":" ("+car().dataset.rate+" AED/hr)"),x?"Fixed price: please quote":"Hours: "+d.get("Hours"),x?"":"Estimate: "+t+" AED","Name: "+d.get("Name"),"Phone: "+d.get("CC")+" "+d.get("Phone"),"Email: "+(d.get("Email")||"n/a"),"Date/time: "+(d.get("Date")||"n/a")+" "+(d.get("Time")||""),"Passengers: "+(d.get("Passengers")||"n/a"),"Luggage: "+d.get("Luggage"),"Child seat: "+d.get("ChildSeat"),"Flight: "+(d.get("Flight")||"n/a"),"Requests: "+(d.get("Requests")||"none")].filter(Boolean).join("\n");
-if(d.get("via")==="form"&&CONFIG.formKey){st.className="status";st.style.display="block";st.textContent="Sending…";
-fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:CONFIG.formKey,subject:"Chauffeur quote enquiry",from_name:d.get("Name"),email:d.get("Email")||undefined,botcheck:$("#botcheck").checked,message:body})}).then(r=>r.json()).then(j=>{if(!j.success)throw 0;st.className="status ok";st.textContent="Thank you. We have your enquiry and will reply with a quotation shortly. This is not a confirmed booking.";f.reset();H.value=3;calc();tripMode()}).catch(()=>{st.className="status bad";st.textContent="Sorry, that did not send. Please use WhatsApp or email instead."});return}
-st.className="status ok";
-if(d.get("via")!=="mail"){window.open(waLink+"?text="+encodeURIComponent(body),"_blank","noopener");st.textContent="Your enquiry is ready in WhatsApp. Press send there. This is a quote request, not a confirmed booking."}
-else{location.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Chauffeur quote enquiry")+"&body="+encodeURIComponent(body);st.textContent="Your email app should open with the enquiry. Press send there. This is a quote request, not a confirmed booking."}
+const generalWaMessage="Hello, I would like a chauffeur quotation.\\n\\nPickup: \\nDestination: \\nDate and pickup time: \\nPassengers: ";
+["waBtn","waFloat"].forEach(i=>{const el=document.getElementById(i);if(el)el.href=waLink+"?text="+encodeURIComponent(generalWaMessage)});
+document.getElementById("callBtn").href="tel:"+CONFIG.phoneTel;
+document.getElementById("tourWa").href=waLink+"?text="+encodeURIComponent("Hello, I would like to book the Abu Dhabi Full Day Tour (799 AED, up to 8 hours).");
+document.getElementById("tourWa2").href=waLink+"?text="+encodeURIComponent("Hello, I would like to book the Dubai Full Day Tour (819 AED, up to 8 hours).");
+const dateInput=document.getElementById("date");
+dateInput.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+document.getElementById("quoteForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const f=e.currentTarget;
+ if(!f.reportValidity())return;
+ const d=new FormData(f);
+ const message=["Hello, I would like a chauffeur quotation.","","Pickup: "+d.get("Pickup"),"Destination: "+d.get("Destination"),"Date and pickup time: "+d.get("Date")+" "+d.get("Time"),"Passengers: "+d.get("Passengers"),"Vehicle preference: Please advise."].join("\\n");
+ document.getElementById("quoteStatus").textContent="Your enquiry is ready in WhatsApp. Please press Send there. This is not a confirmed booking.";
+ window.open(waLink+"?text="+encodeURIComponent(message),"_blank","noopener");
 });
 </script>
 <script src="/nav.js" defer></script>
