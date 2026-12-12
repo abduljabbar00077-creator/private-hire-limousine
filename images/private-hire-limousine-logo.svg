@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1058 251" role="img" aria-labelledby="title desc">
+<title id="title">Private Hire Limousine</title>
+<desc id="desc">Gold PHL monogram and Private Hire Limousine wordmark.</desc>
+<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d28e"/><stop offset=".48" stop-color="#d5ad62"/><stop offset="1" stop-color="#f4d899"/></linearGradient></defs>
+<g fill="url(#gold)" font-family="Georgia,'Times New Roman',serif">
+<text x="44" y="116" font-size="158">P</text>
+<text x="92" y="196" font-size="145">H</text>
+<text x="144" y="246" font-size="142">L</text>
+</g>
+<g fill="none" stroke="url(#gold)" stroke-width="5">
+<path d="M3 158 Q140 28 282 158"/>
+<path d="M12 169 Q140 64 273 169" stroke-width="2.2"/>
+</g>
+<text x="325" y="145" fill="url(#gold)" font-family="Georgia,'Times New Roman',serif" font-size="87" letter-spacing="7">PRIVATE HIRE</text>
+<text x="462" y="202" fill="url(#gold)" font-family="Arial,Helvetica,sans-serif" font-size="32" letter-spacing="20">LIMOUSINE</text>
+</svg>
