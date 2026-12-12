@@ -184,9 +184,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 <section id="faq" class="alt"><div class="wrap faq"><h2>Frequently Asked Questions</h2>
 <details><summary>Is my booking confirmed when I submit the form?</summary><p>No. The form sends an enquiry. A booking is confirmed only when we reply with a quotation and you accept it.</p></details>
 <details><summary>Which areas do you serve?</summary><p>Abu Dhabi and Dubai, 24 hours a day, 7 days a week.</p></details>
-<details><summary>How do airport pickups work?</summary><p>Add your flight number in the form so your chauffeur can track arrival. We are an independent company with no official airport affiliation.</p></details>
-<details><summary>How is the price set?</summary><p>Hourly rates are shown in the quote form: Sedan 99, SUV 119, and GMC Yukon / Van XL 149 AED per hour. You receive a written quotation before you confirm, and it may differ for extra stops, waiting time or special requests.</p></details>
-<details><summary>Can I request a child seat?</summary><p>Yes. Choose a child seat in the form under More details, or tell us when you enquire. Availability is confirmed in your quotation.</p></details>
+<details><summary>How do airport pickups work?</summary><p>Share your flight number on WhatsApp for airport pickups. We are an independent company with no official airport affiliation.</p></details>
+<details><summary>How is the price set?</summary><p>Your price depends on the route, vehicle and service duration. We send a quotation for approval before confirming your booking.</p></details>
+<details><summary>Can I request a child seat?</summary><p>Yes. Tell us on WhatsApp if you need a child seat. Availability is confirmed in your quotation.</p></details>
 <details><summary>Can I change or cancel?</summary><p>Contact us as early as possible. Any cancellation terms are confirmed in your written quotation.</p></details></div></section>
 
 <section class="cta-end" id="contact"><div class="wrap"><h2>Your Journey Starts Here</h2>
@@ -221,7 +221,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 const CONFIG={whatsapp:"971508361599",phoneTel:"+971508361599",phoneShow:"+971 50 836 1599",email:"contact@privatehirelimousine.com",hours:"24 hours, 7 days a week"};
 document.querySelectorAll("[data-c]").forEach(e=>e.textContent=CONFIG[e.dataset.c]);
 const waLink="https://wa.me/"+CONFIG.whatsapp;
-const generalWaMessage="Hello, I would like a chauffeur quotation.\\n\\nPickup: \\nDestination: \\nDate and pickup time: \\nPassengers: ";
+const generalWaMessage="Hello, I would like a chauffeur quotation.\n\nPickup: \nDestination: \nDate and pickup time: \nPassengers: ";
 ["waBtn","waFloat"].forEach(i=>{const el=document.getElementById(i);if(el)el.href=waLink+"?text="+encodeURIComponent(generalWaMessage)});
 document.getElementById("callBtn").href="tel:"+CONFIG.phoneTel;
 document.getElementById("tourWa").href=waLink+"?text="+encodeURIComponent("Hello, I would like to book the Abu Dhabi Full Day Tour (799 AED, up to 8 hours).");
@@ -233,7 +233,7 @@ document.getElementById("quoteForm").addEventListener("submit",e=>{
  const f=e.currentTarget;
  if(!f.reportValidity())return;
  const d=new FormData(f);
- const message=["Hello, I would like a chauffeur quotation.","","Pickup: "+d.get("Pickup"),"Destination: "+d.get("Destination"),"Date and pickup time: "+d.get("Date")+" "+d.get("Time"),"Passengers: "+d.get("Passengers"),"Vehicle preference: Please advise."].join("\\n");
+ const message=["Hello, I would like a chauffeur quotation.","","Pickup: "+d.get("Pickup"),"Destination: "+d.get("Destination"),"Date and pickup time: "+d.get("Date")+" "+d.get("Time"),"Passengers: "+d.get("Passengers"),"Vehicle preference: Please advise."].join("\n");
  document.getElementById("quoteStatus").textContent="Your enquiry is ready in WhatsApp. Please press Send there. This is not a confirmed booking.";
  window.open(waLink+"?text="+encodeURIComponent(message),"_blank","noopener");
 });
