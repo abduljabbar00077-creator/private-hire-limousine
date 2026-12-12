@@ -1,16 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 251" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 160" role="img" aria-labelledby="title desc">
 <title id="title">Private Hire Limousine</title>
-<desc id="desc">Gold PHL monogram and complete Private Hire Limousine wordmark.</desc>
-<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d28e"/><stop offset=".48" stop-color="#d5ad62"/><stop offset="1" stop-color="#f4d899"/></linearGradient></defs>
-<g fill="url(#gold)" font-family="Georgia,'Times New Roman',serif">
-<text x="44" y="116" font-size="158">P</text>
-<text x="92" y="196" font-size="145">H</text>
-<text x="144" y="246" font-size="142">L</text>
-</g>
-<g fill="none" stroke="url(#gold)" stroke-width="5">
-<path d="M3 158 Q140 28 282 158"/>
-<path d="M12 169 Q140 64 273 169" stroke-width="2.2"/>
-</g>
-<text x="325" y="145" fill="url(#gold)" font-family="Georgia,'Times New Roman',serif" font-size="76" font-weight="600" letter-spacing="3.5" stroke="url(#gold)" stroke-width="1.2" paint-order="stroke fill"><tspan>PRIVATE HIR</tspan><tspan dx="0">E</tspan></text>
-<text x="462" y="202" fill="url(#gold)" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="600" letter-spacing="20" stroke="url(#gold)" stroke-width=".65" paint-order="stroke fill">LIMOUSINE</text>
+<desc id="desc">Private Hire Limousine premium chauffeur service wordmark in gold.</desc>
+<rect x="8" y="8" width="144" height="144" rx="12" fill="none" stroke="#c9a66b" stroke-width="3"/>
+<path d="M30 119V42h29c22 0 35 12 35 31S81 104 59 104H47v15H30zm17-30h12c11 0 17-6 17-16S70 57 59 57H47v32z" fill="#c9a66b"/>
+<path d="M105 119V42h17v77h-17z" fill="#c9a66b"/>
+<text x="180" y="82" fill="#d7b779" font-family="Arial,Helvetica,sans-serif" font-size="58" font-weight="700" letter-spacing="2.5">PRIVATE HIRE</text>
+<text x="183" y="128" fill="#f2e4c9" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="500" letter-spacing="11">LIMOUSINE</text>
 </svg>
