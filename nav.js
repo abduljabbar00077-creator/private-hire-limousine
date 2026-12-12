@@ -26,7 +26,7 @@
 
     header.innerHTML = `
       <div class="phl-nav-inner">
-        <a class="phl-brand" href="/" aria-label="Private Hire Limousine home"><img src="/images/private-hire-limousine-logo.svg" alt="Private Hire Limousine" width="340" height="81"></a>
+        <a class="phl-brand" href="/" aria-label="Private Hire Limousine home"><img src="/images/private-hire-limousine-logo.svg?v=4" alt="Private Hire Limousine" width="340" height="81"></a>
         <button class="phl-menu-toggle" type="button" aria-expanded="false" aria-controls="phl-main-nav">
           <span class="phl-menu-icon" aria-hidden="true">☰</span> Menu
         </button>
