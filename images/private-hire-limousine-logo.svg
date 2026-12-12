@@ -11,6 +11,6 @@
 <path d="M3 158 Q140 28 282 158"/>
 <path d="M12 169 Q140 64 273 169" stroke-width="2.2"/>
 </g>
-<text x="325" y="145" fill="url(#gold)" font-family="Georgia,'Times New Roman',serif" font-size="87" font-weight="600" letter-spacing="7" textLength="700" lengthAdjust="spacingAndGlyphs" stroke="url(#gold)" stroke-width="1.1" paint-order="stroke fill">PRIVATE HIRE</text>
+<text x="325" y="145" fill="url(#gold)" font-family="Georgia,'Times New Roman',serif" font-size="78" font-weight="600" letter-spacing="4" textLength="640" lengthAdjust="spacingAndGlyphs" stroke="url(#gold)" stroke-width="1.1" paint-order="stroke fill">PRIVATE HIRE</text>
 <text x="462" y="202" fill="url(#gold)" font-family="Arial,Helvetica,sans-serif" font-size="32" font-weight="600" letter-spacing="20" stroke="url(#gold)" stroke-width=".65" paint-order="stroke fill">LIMOUSINE</text>
 </svg>
