@@ -104,6 +104,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 .total{margin-top:16px;padding:14px;border:1px solid var(--gold);display:flex;justify-content:space-between;align-items:baseline;gap:10px}.total strong{font-size:1.5rem;color:var(--gold)}
 .tour{display:grid;gap:24px;margin-top:28px}.tour .price{font-family:Montserrat,sans-serif;font-weight:700;font-size:2.4rem;line-height:1;color:var(--gold)}.tour .price small{font:500 .9rem Montserrat,sans-serif;color:var(--mute)}.tour ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}.tour li{padding-left:18px;position:relative}.tour li:before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;background:var(--gold)}.tour .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}@media(min-width:760px){.tour{grid-template-columns:1fr 1fr;align-items:start}}
 .tourimg{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:2px;display:block;margin-top:28px}.tourimg+.tour{margin-top:24px}
+.place-field{position:relative}.place-suggestions{position:absolute;top:100%;left:0;right:0;z-index:1000;background:#fff;color:#14213a;border:1px solid #c9ad7a;box-shadow:0 8px 22px rgba(0,0,0,.16);max-height:260px;overflow-y:auto}.place-suggestion{display:block;width:100%;padding:12px 14px;border:0;border-bottom:1px solid #eee;background:#fff;color:#14213a;text-align:left;font:400 14px/1.4 Montserrat,system-ui,sans-serif;cursor:pointer;min-height:44px}.place-suggestion:hover,.place-suggestion:focus{background:#f3ede1;outline:2px solid #c9ad7a;outline-offset:-2px}.place-powered{padding:7px 12px;text-align:right;color:#687386;font:400 11px/1.3 Arial,sans-serif;background:#fff}
 [hidden]{display:none!important}
 @media(max-width:400px){.logo{font-size:.9rem}}
 #f.xfer .veh b{display:none}
@@ -237,6 +238,110 @@ document.getElementById("quoteForm").addEventListener("submit",e=>{
  document.getElementById("quoteStatus").textContent="Your enquiry is ready in WhatsApp. Please press Send there. This is not a confirmed booking.";
  window.open(waLink+"?text="+encodeURIComponent(message),"_blank","noopener");
 });
+</script>
+<script>
+(() => {
+  const mapsKey = "__GOOGLE_MAPS_API_KEY__";
+  if (!mapsKey) return;
+
+  window.initPrivateHirePlaces = async () => {
+    try {
+      const { AutocompleteSuggestion } = await google.maps.importLibrary("places");
+      ["pickup", "drop"].forEach((id) => {
+        const input = document.getElementById(id);
+        if (!input || input.dataset.placesReady) return;
+        input.dataset.placesReady = "true";
+        input.setAttribute("role", "combobox");
+        input.setAttribute("aria-autocomplete", "list");
+        input.setAttribute("aria-expanded", "false");
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "place-field";
+        input.parentNode.insertBefore(wrapper, input);
+        wrapper.appendChild(input);
+
+        const panel = document.createElement("div");
+        panel.className = "place-suggestions";
+        panel.hidden = true;
+        panel.setAttribute("role", "listbox");
+        wrapper.appendChild(panel);
+
+        let timer;
+        let requestNumber = 0;
+        const close = () => {
+          panel.hidden = true;
+          panel.replaceChildren();
+          input.setAttribute("aria-expanded", "false");
+        };
+        const show = (items) => {
+          panel.replaceChildren();
+          items.forEach((item) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "place-suggestion";
+            button.setAttribute("role", "option");
+            button.textContent = item.text;
+            button.addEventListener("click", () => {
+              input.value = item.text;
+              input.dispatchEvent(new Event("change", { bubbles: true }));
+              close();
+            });
+            panel.appendChild(button);
+          });
+          if (items.length) {
+            const attribution = document.createElement("div");
+            attribution.className = "place-powered";
+            attribution.textContent = "Powered by Google";
+            panel.appendChild(attribution);
+            panel.hidden = false;
+            input.setAttribute("aria-expanded", "true");
+          } else close();
+        };
+
+        input.addEventListener("input", () => {
+          clearTimeout(timer);
+          const query = input.value.trim();
+          const thisRequest = ++requestNumber;
+          if (query.length < 3) { close(); return; }
+          timer = setTimeout(async () => {
+            try {
+              const response = await AutocompleteSuggestion.fetchAutocompleteSuggestions({
+                input: query,
+                includedRegionCodes: ["ae"]
+              });
+              if (thisRequest !== requestNumber) return;
+              const items = (response.suggestions || [])
+                .filter((s) => s.placePrediction)
+                .slice(0, 6)
+                .map((s) => ({ text: s.placePrediction.text.toString() }));
+              show(items);
+            } catch (error) {
+              close();
+              console.warn("Place suggestions unavailable", error);
+            }
+          }, 250);
+        });
+        input.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") close();
+          if (event.key === "ArrowDown" && !panel.hidden) {
+            event.preventDefault();
+            panel.querySelector("button")?.focus();
+          }
+        });
+        input.addEventListener("blur", () => setTimeout(close, 180));
+      });
+    } catch (error) {
+      console.warn("Google Places could not be initialized", error);
+    }
+  };
+
+  const googleScript = document.createElement("script");
+  googleScript.async = true;
+  googleScript.src = "https://maps.googleapis.com/maps/api/js?key=" +
+    encodeURIComponent(mapsKey) + "&v=weekly&loading=async&callback=initPrivateHirePlaces";
+  googleScript.onerror = () => console.warn("Google Maps could not be loaded");
+  document.head.appendChild(googleScript);
+})();
 </script>
 <script src="/nav.js" defer></script>
 
