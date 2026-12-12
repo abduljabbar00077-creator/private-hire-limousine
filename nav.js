@@ -26,7 +26,7 @@
 
     header.innerHTML = `
       <div class="phl-nav-inner">
-        <a class="phl-brand" href="/" aria-label="Private Hire Limousine home"><img src="/images/private-hire-limousine-logo.svg" alt="Private Hire Limousine" width="280" height="67"></a>
+        <a class="phl-brand" href="/" aria-label="Private Hire Limousine home"><img src="/images/private-hire-limousine-logo.svg" alt="Private Hire Limousine" width="340" height="81"></a>
         <button class="phl-menu-toggle" type="button" aria-expanded="false" aria-controls="phl-main-nav">
           <span class="phl-menu-icon" aria-hidden="true">☰</span> Menu
         </button>
@@ -62,8 +62,8 @@
     style.textContent = `
       .phl-site-header{position:relative;z-index:1000;background:#101820;color:#fff;border-bottom:3px solid #c49a55;font:15px/1.4 Arial,Helvetica,sans-serif}
       .phl-nav-inner{max-width:1180px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-      .phl-brand{display:flex;align-items:center;flex:0 1 280px;width:280px;min-width:190px;text-decoration:none;line-height:0}
-      .phl-brand img{display:block;width:100%;max-width:280px;height:auto;max-height:67px;object-fit:contain}
+      .phl-brand{display:flex;align-items:center;flex:0 1 340px;width:340px;min-width:220px;text-decoration:none;line-height:0}
+      .phl-brand img{display:block;width:100%;max-width:340px;height:auto;max-height:81px;object-fit:contain}
       .phl-site-header{background:#050505;border-bottom:2px solid #c49a55}
       .phl-main-nav{display:flex;align-items:center;gap:20px}
       .phl-main-nav>a,.phl-guides-toggle{color:#fff;text-decoration:none;font:500 14px Arial,Helvetica,sans-serif;background:none;border:0;padding:9px 0;cursor:pointer}
@@ -81,8 +81,8 @@
       .phl-menu-toggle{display:none;background:transparent;border:1px solid rgba(255,255,255,.45);border-radius:5px;color:#fff;padding:8px 11px;font-size:14px}
       @media(max-width:760px){
         .phl-nav-inner{flex-wrap:wrap;padding:10px 16px;gap:10px}
-        .phl-brand{width:220px;max-width:62%;min-width:0;flex-basis:220px}
-        .phl-brand img{max-height:54px}
+        .phl-brand{width:260px;max-width:64%;min-width:0;flex-basis:260px}
+        .phl-brand img{max-height:62px}
         .phl-menu-toggle{display:block;margin-left:auto}
         .phl-main-nav{display:none;flex:0 0 100%;align-items:stretch;flex-direction:column;gap:2px;padding:8px 0 4px}
         .phl-main-nav.is-open{display:flex}
