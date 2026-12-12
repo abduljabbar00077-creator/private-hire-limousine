@@ -37,10 +37,10 @@
           <a href="/#services">Services</a>
           <div class="phl-guides">
             <button class="phl-guides-toggle" type="button" aria-expanded="false" aria-controls="phl-guides-menu">
-              Travel Guide <span aria-hidden="true">▾</span>
+              Articles &amp; Guides <span aria-hidden="true">▾</span>
             </button>
             <div class="phl-guides-menu" id="phl-guides-menu">
-              <a class="phl-all-guides" href="/articles/">All Travel Guides</a>
+              <a class="phl-all-guides" href="/articles/">All Articles</a>
               <div class="phl-guide-links">
                 ${firstFive.map(item => `<a href="${esc(item.url)}">${esc(item.title)}</a>`).join("")}
               </div>
