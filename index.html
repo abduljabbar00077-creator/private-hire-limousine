@@ -226,6 +226,7 @@ document.getElementById("quoteForm").addEventListener("submit",e=>{
  const d=new FormData(f);
  const message=["Hello, I would like a chauffeur quotation.","","Pickup: "+d.get("Pickup"),"Destination: "+d.get("Destination"),"Date and pickup time: "+d.get("Date")+" "+d.get("Time"),"Passengers: "+d.get("Passengers"),"Vehicle preference: Please advise."].join("\n");
  document.getElementById("quoteStatus").textContent="Your enquiry is ready in WhatsApp. Please press Send there. This is not a confirmed booking.";
+ window.phlTrackEnquiry?.("quote_form_submit");
  window.open(waLink+"?text="+encodeURIComponent(message),"_blank","noopener");
 });
 </script>
