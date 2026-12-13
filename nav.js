@@ -19,7 +19,7 @@
 
   function buildHeader(articles) {
     if (document.querySelector(".phl-site-header")) return;
-    const oldHeader = document.querySelector("body > header:not(.phl-site-header)");
+    const oldHeader = document.querySelector("body > header:not(.phl-site-header):not(.hero)");
     if (oldHeader) oldHeader.remove();
 
     const header = document.createElement("header");
