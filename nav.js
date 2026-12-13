@@ -144,7 +144,7 @@
       const link = event.target.closest && event.target.closest("a[href]");
       if (!link) return;
       const href = link.getAttribute("href") || "";
-      if (/^https?:\\/\\/wa\\.me\\//i.test(href)) {
+      if (/^https?:\/\/wa\.me\//i.test(href)) {
         send("whatsapp_click", { link_url: link.href });
       } else if (/^tel:/i.test(href)) {
         send("phone_click", { link_url: href });
