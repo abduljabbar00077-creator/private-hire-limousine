@@ -21,7 +21,7 @@
     if (date.value===date.min && time.value<n.hour+":"+n.minute) time.setCustomValidity("Please choose a pickup time that is not in the past (UAE time).");
     if (!form.reportValidity()) return;
     const d = new FormData(form);
-    const message = ["Hello, I would like a chauffeur quotation.","",...(d.get("Transfer type")?["Transfer type: "+d.get("Transfer type")]:[]),...(d.get("Flight number")?["Flight number: "+String(d.get("Flight number")).trim()]:[]),...(d.get("Luggage")?["Luggage: "+String(d.get("Luggage")).trim()]:[]),"Pickup: "+String(d.get("Pickup")).trim(),"Destination: "+String(d.get("Destination")).trim(),"Date and pickup time (UAE): "+d.get("Date")+" "+d.get("Time"),"Passengers: "+d.get("Passengers"),"Vehicle preference: Please advise."].join("\n");
+    const message = ["Hello, I would like a chauffeur quotation.","",...(d.get("Tour package")?["Tour package: "+d.get("Tour package")]:[]),...(d.get("Itinerary")?["Preferred itinerary: "+String(d.get("Itinerary")).trim()]:[]),...(d.get("Transfer type")?["Transfer type: "+d.get("Transfer type")]:[]),...(d.get("Flight number")?["Flight number: "+String(d.get("Flight number")).trim()]:[]),...(d.get("Luggage")?["Luggage: "+String(d.get("Luggage")).trim()]:[]),"Pickup: "+String(d.get("Pickup")).trim(),"Destination: "+String(d.get("Destination")).trim(),"Date and pickup time (UAE): "+d.get("Date")+" "+d.get("Time"),"Passengers: "+d.get("Passengers"),"Vehicle preference: "+(d.get("Vehicle preference")||"Please advise.")].join("\n");
     const url = "https://wa.me/971508361599?text="+encodeURIComponent(message);
     status.textContent="Your enquiry is ready. Please press Send in WhatsApp. This is not a confirmed booking.";
     const fallback=document.createElement("a");
