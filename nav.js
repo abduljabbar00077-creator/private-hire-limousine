@@ -32,7 +32,7 @@
         <button class="phl-menu-toggle" type="button" aria-expanded="false" aria-controls="phl-main-nav"><span aria-hidden="true">☰</span> Menu</button>
         <nav class="phl-main-nav" id="phl-main-nav" aria-label="Main navigation">
           <a href="/">Home</a><a href="/abu-dhabi-limousine/">Abu Dhabi</a><a href="/dubai-limousine/">Dubai</a>
-          <a href="/#services">Services</a>
+          <a href="/#services">Services</a><a href="/plan-your-journey/">Plan Your Journey</a>
           <div class="phl-guides">
             <button class="phl-guides-toggle" type="button" aria-expanded="false" aria-controls="phl-guides-menu">Articles &amp; Guides <span aria-hidden="true">▾</span></button>
             <div class="phl-guides-menu" id="phl-guides-menu">
@@ -50,7 +50,7 @@
       .phl-nav-inner{max-width:1180px;margin:auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px}
       .phl-brand{display:flex;align-items:center;flex:0 1 380px;width:380px;min-width:250px;text-decoration:none;line-height:0}
       .phl-brand img{display:block;width:100%;max-width:380px;height:auto;max-height:76px;object-fit:contain}
-      .phl-main-nav{display:flex;align-items:center;gap:20px}
+      .phl-main-nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
       .phl-main-nav>a,.phl-guides-toggle{color:#fff;text-decoration:none;font:500 14px Arial,Helvetica,sans-serif;background:none;border:0;padding:9px 0;cursor:pointer}
       .phl-main-nav>a:hover,.phl-guides-toggle:hover{color:#e2c38f}
       .phl-main-nav>a.phl-whatsapp{background:#c49a55;color:#101820;font-weight:700;padding:9px 16px;border-radius:5px}
@@ -105,7 +105,7 @@
     footer.innerHTML=`
       <div class="phl-footer-inner">
         <div><h2>Private Hire Limousine</h2><p>Private chauffeur enquiries in Abu Dhabi and Dubai, United Arab Emirates.</p><p><a href="https://wa.me/971508361599?text=Hello%20Private%20Hire%20Limousine%2C%20I%20would%20like%20a%20quotation." target="_blank" rel="noopener noreferrer">WhatsApp +971 50 836 1599</a></p><p><a href="tel:+971508361599">Call +971 50 836 1599</a> · <a href="mailto:contact@privatehirelimousine.com">Email us</a></p></div>
-        <div><h2>Explore</h2><p><a href="/">Home</a></p><p><a href="/about/">About</a></p><p><a href="/contact/">Contact</a></p><p><a href="/articles/">Travel Guides</a></p></div>
+        <div><h2>Explore</h2><p><a href="/">Home</a></p><p><a href="/about/">About</a></p><p><a href="/contact/">Contact</a></p><p><a href="/articles/">Travel Guides</a></p><p><a href="/plan-your-journey/">Plan Your Journey</a></p></div>
         <div><h2>Information</h2><p><a href="/privacy-policy/">Privacy Policy</a></p><p><a href="/terms-and-conditions/">Terms &amp; Conditions</a></p><p><a href="https://g.page/r/CRhpVoFhxRLEEBM/review" target="_blank" rel="noopener noreferrer">Leave a Google Review</a></p><p><a href="https://www.instagram.com/privatehirelimousine" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="https://www.facebook.com/share/1CwPmo2gRb/" target="_blank" rel="noopener noreferrer">Facebook</a> · <a href="https://www.tiktok.com/@privatehirelimousi" target="_blank" rel="noopener noreferrer">TikTok</a></p></div>
       </div><div class="phl-footer-bottom">© <span class="phl-year"></span> Private Hire Limousine · Abu Dhabi &amp; Dubai, UAE</div>`;
     footer.querySelector(".phl-year").textContent=String(new Date().getFullYear());
