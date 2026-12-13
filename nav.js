@@ -130,11 +130,40 @@
     if(remaining.length){const more=document.createElement("div");more.className="articles-more-wrap";more.innerHTML=`<button class="articles-more-button" type="button" aria-expanded="false">More articles <span aria-hidden="true">＋</span></button><ul class="articles-extra" hidden>${renderItems(remaining)}</ul>`;list.insertAdjacentElement("afterend",more);const button=more.querySelector("button"),extra=more.querySelector(".articles-extra");button.addEventListener("click",()=>{const open=button.getAttribute("aria-expanded")!=="true";button.setAttribute("aria-expanded",String(open));extra.hidden=!open;button.innerHTML=open?'Show fewer articles <span aria-hidden="true">−</span>':'More articles <span aria-hidden="true">＋</span>';});}
   }
 
+  function installEnquiryEventHooks() {
+    window.dataLayer = window.dataLayer || [];
+    const send = (eventName, details = {}) => {
+      window.dataLayer.push({
+        event: eventName,
+        page_path: window.location.pathname,
+        page_title: document.title,
+        ...details
+      });
+    };
+    document.addEventListener("click", event => {
+      const link = event.target.closest && event.target.closest("a[href]");
+      if (!link) return;
+      const href = link.getAttribute("href") || "";
+      if (/^https?:\\/\\/wa\\.me\\//i.test(href)) {
+        send("whatsapp_click", { link_url: link.href });
+      } else if (/^tel:/i.test(href)) {
+        send("phone_click", { link_url: href });
+      }
+    }, true);
+    document.addEventListener("submit", event => {
+      const form = event.target;
+      if (form && (form.id === "quoteForm" || form.hasAttribute("data-track-submit"))) {
+        send("quote_form_submit", { form_id: form.id || "custom-form" });
+      }
+    }, true);
+  }
+
   document.addEventListener("DOMContentLoaded",async()=>{
     const articles=await loadArticles();
     buildHeader(articles);
     buildArticleListing(articles);
     buildFooter();
     buildMobileContactBar();
+    installEnquiryEventHooks();
   });
 })();
