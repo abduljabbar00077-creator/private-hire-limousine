@@ -24,12 +24,12 @@
     const message = ["Hello, I would like a chauffeur quotation.","",...(d.get("Service type")?["Service type: "+d.get("Service type")]:[]),...(d.get("Duration")?["Requested duration: "+d.get("Duration")]:[]),...(d.get("Tour package")?["Tour package: "+d.get("Tour package")]:[]),...(d.get("Itinerary")?["Preferred itinerary: "+String(d.get("Itinerary")).trim()]:[]),...(d.get("Transfer type")?["Transfer type: "+d.get("Transfer type")]:[]),...(d.get("Flight number")?["Flight number: "+String(d.get("Flight number")).trim()]:[]),...(d.get("Luggage")?["Luggage: "+String(d.get("Luggage")).trim()]:[]),"Pickup: "+String(d.get("Pickup")).trim(),"Destination: "+String(d.get("Destination")).trim(),"Date and pickup time (UAE): "+d.get("Date")+" "+d.get("Time"),"Passengers: "+d.get("Passengers"),"Vehicle preference: "+(d.get("Vehicle preference")||"Please advise.")].join("\n");
     const url = "https://wa.me/971508361599?text="+encodeURIComponent(message);
     status.textContent="Your enquiry is ready. Please press Send in WhatsApp. This is not a confirmed booking.";
-    const fallback=document.createElement("a");
-    fallback.href=url;
-    fallback.target="_blank";
-    fallback.rel="noopener noreferrer";
-    fallback.textContent=" Open WhatsApp again";
+    const fallback=document.createElement("button");
+    fallback.type="button";
+    fallback.textContent="Open WhatsApp again";
+    fallback.addEventListener("click",()=>window.open(url,"_blank","noopener"));
     status.appendChild(fallback);
+    window.phlTrackEnquiry?.("quote_form_submit");
     window.open(url,"_blank","noopener");
   });
   submit.disabled=false;
