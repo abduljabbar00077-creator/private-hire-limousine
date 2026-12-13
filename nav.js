@@ -131,39 +131,75 @@
   }
 
   function installEnquiryEventHooks() {
-    window.dataLayer = window.dataLayer || [];
-    const send = (eventName, details = {}) => {
-      window.dataLayer.push({
-        event: eventName,
-        page_path: window.location.pathname,
-        page_title: document.title,
-        ...details
-      });
+    const id=document.querySelector('meta[name="phl-ga4-id"]')?.content || "";
+    const configured=/^G-[A-Z0-9]+$/.test(id);
+    const allowed=new Set(["whatsapp_click","phone_click","quote_form_submit"]);
+    const preferenceKey="phl-analytics-consent-v1";
+    let enabled=false,started=false;
+    const pageLocation=location.origin+location.pathname;
+    let referrer="";
+    try { if(document.referrer) referrer=new URL(document.referrer).origin+"/"; } catch(e){}
+    window.dataLayer=window.dataLayer||[];
+    const readPreference=()=>{try{return localStorage.getItem(preferenceKey)}catch(e){return null}};
+    const writePreference=v=>{try{localStorage.setItem(preferenceKey,v)}catch(e){}};
+    const start=()=>{
+      if(!configured||started)return;
+      started=true;enabled=true;
+      window["ga-disable-"+id]=false;
+      window.gtag=function(){window.dataLayer.push(arguments)};
+      window.gtag("consent","default",{analytics_storage:"granted",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});
+      window.gtag("js",new Date());
+      window.gtag("config",id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:pageLocation,page_referrer:referrer});
+      window.gtag("event","page_view",{send_to:id,page_location:pageLocation,page_referrer:referrer,page_title:document.title});
+      const script=document.createElement("script");
+      script.async=true;script.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(id);
+      document.head.appendChild(script);
     };
-    document.addEventListener("click", event => {
-      const link = event.target.closest && event.target.closest("a[href]");
-      if (!link) return;
-      const href = link.getAttribute("href") || "";
-      if (/^https?:\/\/wa\.me\//i.test(href)) {
-        send("whatsapp_click", { link_url: link.href });
-      } else if (/^tel:/i.test(href)) {
-        send("phone_click", { link_url: href });
-      }
-    }, true);
-    document.addEventListener("submit", event => {
-      const form = event.target;
-      if (form && (form.id === "quoteForm" || form.hasAttribute("data-track-submit"))) {
-        send("quote_form_submit", { form_id: form.id || "custom-form" });
-      }
-    }, true);
+    // Only named interaction events; never include form values or WhatsApp message URLs.
+    window.phlTrackEnquiry=name=>{
+      if(!allowed.has(name)||!enabled||typeof window.gtag!=="function")return;
+      window.gtag("event",name,{send_to:id,page_location:pageLocation,page_referrer:referrer,page_title:document.title});
+    };
+    document.addEventListener("click",e=>{
+      const link=e.target.closest?.("a[href]");
+      if(!link)return;
+      const href=link.getAttribute("href")||"";
+      if(/^https?:\/\/wa\.me\//i.test(href))window.phlTrackEnquiry("whatsapp_click");
+      else if(/^tel:/i.test(href))window.phlTrackEnquiry("phone_click");
+    },true);
+    if(!configured)return;
+    const style=document.createElement("style");
+    style.textContent=".phl-analytics-box{position:fixed;z-index:1000001;left:16px;right:16px;bottom:16px;max-width:540px;margin:auto;padding:18px;background:#fff;color:#14213a;border:1px solid #c49a55;border-radius:8px;box-shadow:0 8px 28px #0003;font:14px/1.5 Arial,sans-serif}.phl-analytics-box[hidden]{display:none}.phl-analytics-box p{margin:6px 0 12px}.phl-analytics-box a{color:#765626}.phl-analytics-actions{display:flex;flex-wrap:wrap;gap:8px}.phl-analytics-actions button{font:600 14px Arial,sans-serif;cursor:pointer;min-height:44px;padding:9px 14px;border:1px solid #8f6f36;border-radius:4px;background:#fff;color:#14213a}.phl-analytics-actions button:first-child{background:#d8bd88}.phl-analytics-pref{background:transparent;border:0;color:#e2c38f;padding:0;text-decoration:underline;cursor:pointer;font:inherit}@media(max-width:760px){.phl-analytics-box{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}";
+    document.head.appendChild(style);
+    const box=document.createElement("section");
+    box.className="phl-analytics-box";box.setAttribute("aria-label","Analytics preferences");box.hidden=true;
+    box.innerHTML='<strong>Optional website analytics</strong><p>Allow Google Analytics to help us understand website visits and enquiry clicks. This is optional; your chauffeur enquiry works either way. <a href="/privacy-policy/">Privacy policy</a>.</p><div class="phl-analytics-actions"><button type="button" data-analytics-choice="accepted">Accept analytics</button><button type="button" data-analytics-choice="declined">Decline analytics</button></div>';
+    document.body.appendChild(box);
+    box.querySelectorAll("[data-analytics-choice]").forEach(button=>button.addEventListener("click",()=>{
+      const choice=button.dataset.analyticsChoice;
+      writePreference(choice);box.hidden=true;
+      if(choice==="accepted"){if(started&&!enabled){location.reload();return}start()}
+      else{enabled=false;window["ga-disable-"+id]=true;if(started)location.reload()}
+    }));
+    function installPreferenceLink(){
+      if(document.querySelector(".phl-analytics-pref"))return;
+      const host=document.querySelector(".phl-footer-bottom")||document.querySelector("footer");
+      if(!host)return;
+      const button=document.createElement("button");button.type="button";button.className="phl-analytics-pref";button.textContent="Analytics preferences";button.addEventListener("click",()=>{box.hidden=false;box.querySelector("button").focus()});host.append(" · ",button);
+    }
+    document.addEventListener("phl-footer-ready",installPreferenceLink);
+    installPreferenceLink();
+    if(readPreference()==="accepted")start();
+    else if(readPreference()!=="declined")box.hidden=false;
   }
 
   document.addEventListener("DOMContentLoaded",async()=>{
+    installEnquiryEventHooks();
     const articles=await loadArticles();
     buildHeader(articles);
     buildArticleListing(articles);
     buildFooter();
     buildMobileContactBar();
-    installEnquiryEventHooks();
+    document.dispatchEvent(new Event("phl-footer-ready"));
   });
 })();
