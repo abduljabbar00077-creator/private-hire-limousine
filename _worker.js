@@ -6,7 +6,11 @@ export default {
 
     const html = await response.text();
     const key = env.GOOGLE_MAPS_API_KEY || "";
-    const updatedHtml = html.replaceAll("__GOOGLE_MAPS_API_KEY__", key);
+    let updatedHtml = html.replaceAll("__GOOGLE_MAPS_API_KEY__", key);
+    const analyticsId = String(env.GA4_MEASUREMENT_ID || "").trim();
+    if (/^G-[A-Z0-9]+$/.test(analyticsId) && /<\/head>/i.test(updatedHtml)) {
+      updatedHtml = updatedHtml.replace(/<\/head>/i, `<meta name="phl-ga4-id" content="${analyticsId}">\n</head>`);
+    }
 
     const headers = new Headers(response.headers);
     headers.delete("content-length");
