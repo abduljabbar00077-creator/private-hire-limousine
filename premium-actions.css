@@ -1,0 +1,26 @@
+/* Shared premium action design for Private Hire Limousine. */
+a.phl-premium-action,body button.btn.phl-premium-submit{box-sizing:border-box;min-height:48px;max-width:100%;display:inline-flex!important;align-items:center;justify-content:center;gap:10px;padding:12px 17px;border:1px solid #c9ad7a;border-radius:12px;background:linear-gradient(115deg,#d0a85f,#f8e4a7 48%,#c59b51);color:#101b2c!important;text-decoration:none;font-weight:700;line-height:1.35;white-space:normal;text-align:left;box-shadow:0 4px 12px rgba(20,33,58,.10);vertical-align:middle}
+a.phl-premium-action.phl-premium-secondary{background:linear-gradient(110deg,#20395b,#0b1b36);color:#f7f4ee!important;border-color:#c9ad7a}
+a.phl-premium-action .phl-action-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:29px;min-height:26px;padding-right:7px;border-right:1px solid rgba(16,27,44,.27)}
+a.phl-premium-action.phl-premium-secondary .phl-action-icon{color:#e2c38f;border-right-color:rgba(216,189,136,.4)}
+a.phl-premium-action .phl-action-label{min-width:0;overflow-wrap:break-word}
+a.phl-premium-action .phl-action-arrow{flex:0 0 auto;display:inline-flex;align-items:center;margin-left:auto}
+a.phl-premium-secondary .phl-action-arrow{color:#e2c38f}
+a.phl-premium-action svg{display:block;width:20px;height:20px}
+a.phl-premium-action .phl-action-arrow svg{width:15px;height:15px}
+a.phl-premium-action:focus-visible,button.phl-premium-submit:focus-visible{outline:3px solid #c9ad7a;outline-offset:3px}
+body button.btn.phl-premium-submit{justify-content:center;text-align:center}
+body button.btn.phl-premium-submit:disabled{opacity:.6;cursor:not-allowed}
+@media(hover:hover){a.phl-premium-action:hover,button.phl-premium-submit:not(:disabled):hover{filter:brightness(1.07);text-decoration:none}a.phl-premium-action.phl-premium-secondary:hover{background:#223f65}}
+@media(prefers-reduced-motion:no-preference){a.phl-premium-action,button.phl-premium-submit{transition:filter .18s ease,background .18s ease,transform .18s ease}a.phl-premium-action:active,button.phl-premium-submit:not(:disabled):active{transform:translateY(1px)}}
+.hero .phl-action-stack{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;max-width:560px;margin:24px 0 18px}
+.hero .phl-action-stack a.phl-premium-action{margin:0;width:100%;min-height:62px;padding:12px 18px;font-size:clamp(.95rem,2.5vw,1.08rem);justify-content:flex-start;gap:15px}
+.hero .phl-action-stack a.phl-premium-action:not(.phl-premium-secondary){min-height:68px}
+.hero .phl-action-stack .phl-action-icon{width:44px;padding-right:12px;min-height:29px}
+.hero .phl-action-stack .phl-action-icon svg{width:26px;height:26px}
+.hero .phl-action-stack .phl-action-arrow svg{width:18px;height:18px}
+.hero .heroimg{border-radius:10px}
+a.phl-premium-action.fleet-quote{justify-content:center;padding:10px 6px;text-align:center;gap:5px;font-size:.85rem}a.phl-premium-action.fleet-quote .phl-action-icon{width:21px;padding-right:3px;border:0}a.phl-premium-action.fleet-quote .phl-action-icon svg{width:16px;height:16px}a.phl-premium-action.fleet-quote .phl-action-arrow{display:none}
+#phl-mobile-contact-bar a{border-radius:12px!important}
+.phl-main-nav>a.phl-whatsapp{border-radius:9px!important;background:linear-gradient(115deg,#d0a85f,#f8e4a7 48%,#c59b51)!important}
+@media(max-width:480px){.hero .phl-action-stack a.phl-premium-action{min-height:56px;padding:10px 13px;gap:12px}.hero .phl-action-stack a.phl-premium-action:not(.phl-premium-secondary){min-height:62px}.hero .phl-action-stack .phl-action-icon{width:38px;padding-right:9px}.hero .phl-action-stack .phl-action-icon svg{width:23px;height:23px}a.phl-premium-action:not(.fleet-quote){min-height:48px;max-width:100%}}
