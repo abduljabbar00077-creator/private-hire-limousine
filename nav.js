@@ -193,7 +193,59 @@
     else if(readPreference()!=="declined")box.hidden=false;
   }
 
+  function applyPremiumActions() {
+    if(!document.querySelector('link[href^="/premium-actions.css"]')){
+      const sheet=document.createElement("link");
+      sheet.rel="stylesheet";sheet.href="/premium-actions.css?v=1";document.head.appendChild(sheet);
+    }
+    const paths={
+      car:'<path d="m5 11 2-5a2 2 0 0 1 1.9-1.3h6.2A2 2 0 0 1 17 6l2 5M4 11h16a1.5 1.5 0 0 1 1.5 1.5V17a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 4 11ZM5 18v2m14-2v2M6.5 14.5h2m7 0h2"/>',
+      chat:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.8-4.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 10h8m-8 4h5"/>',
+      phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2A18 18 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.8 3.1a2 2 0 0 1-.5 2.1L8.1 10a14 14 0 0 0 5.9 5.9l1.1-1.3a2 2 0 0 1 2.1-.5l3.1.8a2 2 0 0 1 1.7 2Z"/>',
+      calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7.5 14h.01m4.5 0h.01m4.5 0h.01M7.5 17.5h.01m4.5 0h.01"/>',
+      arrow:'<path d="m9 5 7 7-7 7"/>',
+      mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
+      review:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.8-4.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="m9 12 2 2 4-4"/>'
+    };
+    const icon=(key,className)=>{
+      const span=document.createElement("span");span.className=className;span.setAttribute("aria-hidden","true");
+      span.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">'+paths[key]+'</svg>';
+      return span;
+    };
+    const candidates=document.querySelectorAll('a.btn,a.button,a.cta-link,a.phl-about-button,a.primary,a.secondary,.phl-guide-cta-actions a');
+    for(const a of candidates){
+      if(a.matches('.hero-action,.phl-premium-action,.floating-wa,.wa,.phl-whatsapp,.phl-social-links')||a.querySelector('svg,img,button,div'))continue;
+      const href=a.getAttribute("href")||"",label=a.textContent.trim();
+      if(!href||!label)continue;
+      let u;try{u=new URL(href,location.href)}catch(e){continue}
+      const own=u.origin===location.origin||["www.privatehirelimousine.com","privatehirelimousine.com"].includes(u.hostname);
+      const isWA=u.hostname==="wa.me",isPhone=u.protocol==="tel:",isMail=u.protocol==="mailto:",isReview=u.hostname==="g.page"||(u.hostname==="www.google.com"&&u.searchParams.has("kgmid"));
+      if(!own&&!isWA&&!isPhone&&!isMail&&!isReview)continue;
+      const secondary=a.matches('.ghost,.outline,.alt,.secondary,.phl-about-call,.review-outline')||isPhone||href==="/#fleet"||href==="/contact/"||/^(View|Explore|Read|Visit our website|Contact details)/i.test(label);
+      const key=isPhone?"phone":isWA?"chat":isMail?"mail":isReview?"review":/plan|tour|journey/i.test(label)?"calendar":"car";
+      const text=document.createElement("span");text.className="phl-action-label";
+      while(a.firstChild)text.appendChild(a.firstChild);
+      a.classList.add("phl-premium-action");if(secondary)a.classList.add("phl-premium-secondary");
+      a.append(icon(key,"phl-action-icon"),text,icon("arrow","phl-action-arrow"));
+    }
+    document.querySelectorAll('button.btn[type="submit"]').forEach(b=>b.classList.add("phl-premium-submit"));
+    // Keep the approved homepage hero unchanged. Stack existing service-page hero actions without recreating their links.
+    document.querySelectorAll(".hero").forEach(hero=>{
+      if(hero.querySelector(".hero-actions,.phl-action-stack"))return;
+      const links=Array.from(hero.querySelectorAll("a.phl-premium-action"));
+      if(links.length!==2||links[0].parentElement!==links[1].parentElement||links[0].nextElementSibling!==links[1])return;
+      const group=document.createElement("div");group.className="phl-action-stack";
+      const after=links[1].nextElementSibling;
+      links[0].before(group);group.append(links[0],links[1]);
+      if(after&&after.tagName==="BR")after.remove();
+    });
+    if(location.pathname.replace(/\/$/,"")==="/contact"){
+      document.querySelectorAll(".steps li").forEach(li=>{if(li.textContent.trim()==="Tap the green WhatsApp button.")li.textContent="Tap the WhatsApp button."});
+    }
+  }
+
   document.addEventListener("DOMContentLoaded",async()=>{
+    applyPremiumActions();
     installEnquiryEventHooks();
     const articles=await loadArticles();
     buildHeader(articles);
