@@ -5,6 +5,7 @@ const security = h => {
   h.set("Strict-Transport-Security","max-age=86400");
   h.set("X-Content-Type-Options","nosniff");
   h.set("Content-Security-Policy","object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
+  h.set("X-Frame-Options","DENY");
   return h;
 };
 export default {
@@ -16,7 +17,7 @@ export default {
     if (!contentType.includes("text/html") || request.method==="HEAD" || (response.status>=300&&response.status<400)) return response;
     const html = await response.text();
     const key = env.GOOGLE_MAPS_API_KEY || "";
-    let updatedHtml = html.replaceAll("__GOOGLE_MAPS_API_KEY__", key);
+    let updatedHtml = html.replaceAll("__GOOGLE_MAPS_API_KEY__", key).replaceAll('src="/nav.js"','src="/nav.js?v=2"');
     const analyticsId = String(env.GA4_MEASUREMENT_ID || "").trim();
     let extra='<link rel="stylesheet" href="/site-shell.css?v=1"><noscript><style>.phl-menu-toggle,.phl-guides-toggle,.phl-more-toggle{display:none!important}.phl-main-nav{display:flex!important;flex-wrap:wrap}.phl-guides-menu{display:block!important;position:static!important;max-height:none!important}.phl-more-links[hidden]{display:block!important}</style></noscript>';
     if (/^G-[A-Z0-9]+$/.test(analyticsId)) extra += '<meta name="phl-ga4-id" content="'+analyticsId+'">';
