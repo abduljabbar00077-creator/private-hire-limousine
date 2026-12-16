@@ -27,6 +27,25 @@
     "not_found_handling": "404-page"
   },
   "vars": {
-    "GA4_MEASUREMENT_ID": "G-GC30N0FJBZ"
-  }
+    "GA4_MEASUREMENT_ID": "G-GC30N0FJBZ",
+    "LEAD_CAPTURE_ENABLED": "true"
+  },
+  "send_email": [
+    {
+      "name": "LEAD_EMAIL",
+      "allowed_sender_addresses": [
+        "leads@notify.privatehirelimousine.com"
+      ]
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "LEAD_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ]
 }
