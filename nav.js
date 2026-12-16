@@ -18,7 +18,8 @@
   }
 
   function buildHeader(articles) {
-    if (document.querySelector(".phl-site-header")) return;
+    const existing = document.querySelector(".phl-site-header");
+    if (existing) { bindHeader(existing); return; }
     const oldHeader = document.querySelector("body > header:not(.phl-site-header):not(.hero)");
     if (oldHeader) oldHeader.remove();
 
@@ -88,6 +89,10 @@
     document.head.appendChild(style);
     document.body.insertBefore(header, document.body.firstChild);
 
+    bindHeader(header);
+  }
+
+  function bindHeader(header) {
     const menuToggle=header.querySelector(".phl-menu-toggle"),mainNav=header.querySelector(".phl-main-nav");
     menuToggle.addEventListener("click",()=>{const open=menuToggle.getAttribute("aria-expanded")!=="true";menuToggle.setAttribute("aria-expanded",String(open));mainNav.classList.toggle("is-open",open);});
     const guides=header.querySelector(".phl-guides"),guidesToggle=header.querySelector(".phl-guides-toggle");
@@ -136,7 +141,9 @@
     const allowed=new Set(["whatsapp_click","phone_click","quote_form_submit"]);
     const preferenceKey="phl-analytics-consent-v1";
     let enabled=false,started=false;
-    const pageLocation=location.origin+location.pathname;
+    const cleanLocation=new URL(location.origin+location.pathname);
+    for(const key of ["utm_source","utm_medium","utm_campaign","utm_id","utm_source_platform"]){const value=new URLSearchParams(location.search).get(key);if(value&&/^[a-z0-9_-]{1,80}$/i.test(value)&&!/\d{7,}/.test(value))cleanLocation.searchParams.set(key,value);}
+    const pageLocation=cleanLocation.href;
     let referrer="";
     try { if(document.referrer) referrer=new URL(document.referrer).origin+"/"; } catch(e){}
     window.dataLayer=window.dataLayer||[];
@@ -247,11 +254,10 @@
   document.addEventListener("DOMContentLoaded",async()=>{
     applyPremiumActions();
     installEnquiryEventHooks();
-    const articles=await loadArticles();
-    buildHeader(articles);
-    buildArticleListing(articles);
-    buildFooter();
-    buildMobileContactBar();
+    const existing=document.querySelector(".phl-site-header");
+    if(existing){buildHeader([]);buildFooter();buildMobileContactBar();}
+    else { buildHeader([]);buildFooter();buildMobileContactBar(); }
     document.dispatchEvent(new Event("phl-footer-ready"));
+    if(!existing || document.getElementById("all-articles")) {const articles=await loadArticles();buildArticleListing(articles);if(!existing){const old=document.querySelector(".phl-site-header");if(old){old.remove();buildHeader(articles);}}}
   });
 })();
