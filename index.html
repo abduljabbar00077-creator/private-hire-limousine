@@ -142,29 +142,29 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 <h1>Limousine Services in the UAE – Private Chauffeur in Abu Dhabi &amp; Dubai</h1>
 <p class="lead">Private hire limousine and chauffeur services across the UAE, with journeys in Abu Dhabi and Dubai. Book airport transfers, hourly chauffeur hire, city tours and comfortable private travel with a quotation before you confirm.</p>
 <div class="cta hero-actions" role="group" aria-label="Plan and explore chauffeur services"><a class="hero-action hero-action-primary" href="#book"><span class="hero-action-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 11 2-5a2 2 0 0 1 1.9-1.3h6.2A2 2 0 0 1 17 6l2 5M4 11h16a1.5 1.5 0 0 1 1.5 1.5V17a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1v-4.5A1.5 1.5 0 0 1 4 11ZM5 18v2m14-2v2M6.5 14.5h2m7 0h2M2 9h3m14 0h3"/></svg></span><span class="hero-action-label">Book Your Ride</span><span class="hero-action-arrow"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></a><a class="hero-action" href="#services"><span class="hero-action-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.3"/><rect x="14" y="3" width="7" height="7" rx="1.3"/><rect x="3" y="14" width="7" height="7" rx="1.3"/><rect x="14" y="14" width="7" height="7" rx="1.3"/></svg></span><span class="hero-action-label">Explore Our Services</span><span class="hero-action-arrow"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></a><a class="hero-action" href="#fleet"><span class="hero-action-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 13 2-4 4-3h6l5 4 2 2v5h-3m-6 0H9m-6 0H2v-4h20M7 9l2-3m5 0 2 6"/><circle cx="6" cy="17" r="2.4"/><circle cx="16.6" cy="17" r="2.4"/></svg></span><span class="hero-action-label">View Our Fleet</span><span class="hero-action-arrow"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></a><a class="hero-action" href="/plan-your-journey/"><span class="hero-action-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7.5 14h.01m4.5 0h.01m4.5 0h.01M7.5 17.5h.01m4.5 0h.01m4.5 0h.01"/></svg></span><span class="hero-action-label">Plan Your Journey</span><span class="hero-action-arrow"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></a></div>
-<img class="car" src="/images/hero-new.webp" alt="Black GMC Yukon XL chauffeur SUV in the Abu Dhabi desert" width="1200" height="675" fetchpriority="high">
+<img class="car" src="/images/hero-new.webp" alt="Private Hire Limousine promotional illustration of Dubai waterfront and Burj Khalifa" width="1248" height="832" fetchpriority="high">
 </div>
 
 <div class="card" id="book">
 <h2 style="font-size:2rem">Request a Quote</h2>
 <p class="note">Share your journey details and passenger count. We will confirm suitable vehicle options and the price in your quotation. This sends an enquiry, not an instant booking.</p>
-<form id="quoteForm">
+<form id="quoteForm" data-maps-key="__GOOGLE_MAPS_API_KEY__">
 <label for="pickup">Pickup location *</label>
 <input id="pickup" name="Pickup" required autocomplete="off" placeholder="e.g. Abu Dhabi Airport">
 <label for="drop">Destination *</label>
 <input id="drop" name="Destination" required autocomplete="off" placeholder="Where are you going?">
 <div class="row">
 <div><label for="date">Pickup date *</label><input id="date" name="Date" type="date" required></div>
-<div><label for="time">Pickup time *</label><input id="time" name="Time" type="time" required></div>
+<div><label for="time">Pickup time (UAE) *</label><input id="time" name="Time" type="time" required></div>
 </div>
 <label for="pax">Passengers *</label>
 <select id="pax" name="Passengers" required>
 <option value="">Select passengers</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option>
 </select>
 <p class="note">Vehicle and price can be discussed on WhatsApp. Your enquiry is not a confirmed booking.</p>
-<button class="btn" type="submit" style="width:100%">Get My Quote on WhatsApp</button>
+<button class="btn" type="submit" disabled style="width:100%">Get My Quote on WhatsApp</button>
 <p class="status" id="quoteStatus" role="status" aria-live="polite"></p>
-</form></div>
+</form><noscript><p class="note"><a href="https://wa.me/971508361599">Request a quotation on WhatsApp</a>.</p></noscript></div>
 </div></section>
 
 <section id="featured-liwa" aria-labelledby="featured-liwa-heading"><div class="wrap"><article class="liwa-feature-card"><a class="liwa-feature-image" href="/liwa-2026/" aria-label="Read our Liwa International Festival visitor guide"><img src="/images/liwa-festival-2026-hero.webp" alt="Desert festival illustration inspired by Tal Moreeb, Liwa" width="640" height="360" loading="lazy" decoding="async"></a><div class="liwa-feature-content"><p class="liwa-feature-eyebrow">Featured winter experience · Abu Dhabi</p><h2 id="featured-liwa-heading"><a href="/liwa-2026/">Liwa International Festival 2026–2027</a></h2><p class="liwa-feature-date"><time datetime="2026-12-11">11 December 2026</time> – <time datetime="2027-01-02">2 January 2027</time></p><p>Explore Tal Moreeb, desert motorsport, Emirati heritage and family attractions. Read our visitor guide for tickets, events and travel tips, or request a private chauffeur transfer from Abu Dhabi or Dubai.</p><div class="liwa-feature-actions"><a class="btn" href="https://wa.me/971508361599?text=Hello%20Private%20Hire%20Limousine%2C%20I%20would%20like%20a%20chauffeur%20quotation.%20Journey%3A%20Plan%20a%20private%20journey%20to%20Liwa.%20Please%20share%20availability%20and%20price." target="_blank" rel="noopener noreferrer">Request a Liwa Transfer</a><a class="btn ghost" href="/liwa-2026/">Read Festival Guide</a></div></div></article></div></section>
@@ -182,12 +182,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 <section id="tour" class="alt"><div class="wrap"><h2>Abu Dhabi Full Day Tour</h2><p class="lead">Explore Abu Dhabi at your own pace with a private car and chauffeur for up to 8 hours.</p>
 <img class="tourimg" src="/images/abu-dhabi-full-day-tour.webp" alt="Sheikh Zayed Grand Mosque and Abu Dhabi skyline at sunset" width="1200" height="675" loading="lazy">
 <div class="tour"><div class="card"><div class="price">799 AED <small>up to 8 hours</small></div><p class="note" style="margin-top:10px">One private vehicle with chauffeur. Your final quotation is confirmed in writing before you book.</p>
-<div class="acts"><a class="btn" id="tourWa" href="#" target="_blank" rel="noopener">Book on WhatsApp</a><a class="btn ghost" href="#book">Request a quote</a><a class="btn ghost" href="/abu-dhabi-full-day-tour/">View Abu Dhabi tour details</a></div></div>
+<div class="acts"><a class="btn" id="tourWa" href="https://wa.me/971508361599?text=Hello%2C%20I%20would%20like%20to%20request%20the%20Abu%20Dhabi%20Full%20Day%20Tour%20(AED%20799%2C%20up%20to%208%20hours)." target="_blank" rel="noopener">Book on WhatsApp</a><a class="btn ghost" href="#book">Request a quote</a><a class="btn ghost" href="/abu-dhabi-full-day-tour/">View Abu Dhabi tour details</a></div></div>
 <div class="card"><h3>Your day, your way</h3><ul><li>You choose the places and how long to stay at each.</li><li>Your chauffeur waits and drives, so you never worry about parking or taxis.</li><li>Popular stops include Sheikh Zayed Grand Mosque, Louvre Abu Dhabi, Qasr Al Watan and the Corniche.</li><li>Start when it suits you. Tell us your pickup time and we plan around it.</li></ul></div></div></div></section>
 <section id="dubai-tour"><div class="wrap"><h2>Dubai Full Day Tour</h2><p class="lead">See the best of Dubai on your own schedule, with a private chauffeur for up to 8 hours.</p>
 <img class="tourimg" src="/images/dubai-full-day-tour.webp" alt="Museum of the Future in Dubai at sunset" width="1200" height="800" loading="lazy">
 <div class="tour"><div class="card"><div class="price">819 AED <small>up to 8 hours</small></div><p class="note" style="margin-top:10px">A private car and chauffeur for your day. We confirm the final price in writing before you book.</p>
-<div class="acts"><a class="btn" id="tourWa2" href="#" target="_blank" rel="noopener">Book on WhatsApp</a><a class="btn ghost" href="#book">Request a quote</a><a class="btn ghost" href="/dubai-full-day-tour/">View Dubai tour details</a></div></div>
+<div class="acts"><a class="btn" id="tourWa2" href="https://wa.me/971508361599?text=Hello%2C%20I%20would%20like%20to%20request%20the%20Dubai%20Full%20Day%20Tour%20(AED%20819%2C%20up%20to%208%20hours)." target="_blank" rel="noopener">Book on WhatsApp</a><a class="btn ghost" href="#book">Request a quote</a><a class="btn ghost" href="/dubai-full-day-tour/">View Dubai tour details</a></div></div>
 <div class="card"><h3>Build your own Dubai day</h3><ul><li>From the Burj Khalifa to the beach, choose the places that matter to you.</li><li>Stay longer where you love it and skip what you don't. There is no fixed itinerary.</li><li>Your chauffeur handles the traffic and parking while you enjoy the city.</li><li>Popular choices include Burj Khalifa, Dubai Mall, Palm Jumeirah, Museum of the Future and Dubai Marina.</li><li>Tell us where to start and when, and we plan the day around you.</li></ul></div></div></div></section>
 <section id="why"><div class="wrap"><h2>Why Choose Us</h2>
 <div class="cards">
@@ -218,7 +218,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 
 
 <section class="cta-end" id="contact"><div class="wrap"><h2>Your Journey Starts Here</h2>
 <p class="lead" style="margin:0 auto 18px">Hours: <b data-c="hours"></b></p>
-<a class="btn" href="#book">Book a Chauffeur</a><a class="btn ghost" id="callBtn" href="#">Call us</a><a class="btn ghost" id="waBtn" href="https://wa.me/971508361599?text=Hello%2C%20I%20would%20like%20a%20chauffeur%20quotation.%0A%0APickup%3A%20%0ADestination%3A%20%0ADate%20and%20pickup%20time%3A%20%0APassengers%3A%20%0AVehicle%20preference%3A%20%0ALuggage%20or%20special%20requests%3A">WhatsApp</a><a class="btn ghost" href="mailto:contact@privatehirelimousine.com">Email Us</a>
+<a class="btn" href="#book">Book a Chauffeur</a><a class="btn ghost" id="callBtn" href="tel:+971508361599">Call us</a><a class="btn ghost" id="waBtn" href="https://wa.me/971508361599?text=Hello%2C%20I%20would%20like%20a%20chauffeur%20quotation.%0A%0APickup%3A%20%0ADestination%3A%20%0ADate%20and%20pickup%20time%3A%20%0APassengers%3A%20%0AVehicle%20preference%3A%20%0ALuggage%20or%20special%20requests%3A">WhatsApp</a><a class="btn ghost" href="mailto:contact@privatehirelimousine.com">Email Us</a>
 <p class="lead" style="margin:18px auto 0">Phone: <a href="tel:+971508361599">+971 50 836 1599</a> &nbsp;|&nbsp; Email: <a href="mailto:contact@privatehirelimousine.com">contact@privatehirelimousine.com</a></p>
 </div></section>
 <section class="seo-navigation-links" aria-labelledby="explore-services-heading"><div class="wrap"><h2 id="explore-services-heading">Explore chauffeur services and UAE travel guides</h2><p>Find details about private journeys in the UAE or explore destination information before planning your trip.</p><ul><li><a href="/abu-dhabi-limousine/">Private chauffeur and limousine services in Abu Dhabi</a></li><li><a href="/dubai-limousine/">Private chauffeur and limousine services in Dubai</a></li><li><a href="/dubai-to-abu-dhabi-limousine/">Private limousine transfers between Dubai and Abu Dhabi</a></li><li><a href="/articles/">Browse all UAE travel guides</a></li><li><a href="/abu-dhabi-travel-guide/">Explore the Abu Dhabi travel guide</a></li></ul></div></section></main>
@@ -235,126 +235,10 @@ const generalWaMessage="Hello, I would like a chauffeur quotation.\n\nPickup: \n
 document.getElementById("callBtn").href="tel:"+CONFIG.phoneTel;
 document.getElementById("tourWa").href=waLink+"?text="+encodeURIComponent("Hello, I would like to book the Abu Dhabi Full Day Tour (799 AED, up to 8 hours).");
 document.getElementById("tourWa2").href=waLink+"?text="+encodeURIComponent("Hello, I would like to book the Dubai Full Day Tour (819 AED, up to 8 hours).");
-const dateInput=document.getElementById("date");
-dateInput.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
-document.getElementById("quoteForm").addEventListener("submit",e=>{
- e.preventDefault();
- const f=e.currentTarget;
- if(!f.reportValidity())return;
- const d=new FormData(f);
- const message=["Hello, I would like a chauffeur quotation.","","Pickup: "+d.get("Pickup"),"Destination: "+d.get("Destination"),"Date and pickup time: "+d.get("Date")+" "+d.get("Time"),"Passengers: "+d.get("Passengers"),"Vehicle preference: Please advise."].join("\n");
- document.getElementById("quoteStatus").textContent="Your enquiry is ready in WhatsApp. Please press Send there. This is not a confirmed booking.";
- window.phlTrackEnquiry?.("quote_form_submit");
- window.open(waLink+"?text="+encodeURIComponent(message),"_blank","noopener");
-});
 </script>
-<script>
-(() => {
-  const mapsKey = "__GOOGLE_MAPS_API_KEY__";
-  if (!mapsKey) return;
-
-  window.initPrivateHirePlaces = async () => {
-    try {
-      const { AutocompleteSuggestion } = await google.maps.importLibrary("places");
-      ["pickup", "drop"].forEach((id) => {
-        const input = document.getElementById(id);
-        if (!input || input.dataset.placesReady) return;
-        input.dataset.placesReady = "true";
-        input.setAttribute("role", "combobox");
-        input.setAttribute("aria-autocomplete", "list");
-        input.setAttribute("aria-expanded", "false");
-
-        const wrapper = document.createElement("div");
-        wrapper.className = "place-field";
-        input.parentNode.insertBefore(wrapper, input);
-        wrapper.appendChild(input);
-
-        const panel = document.createElement("div");
-        panel.className = "place-suggestions";
-        panel.hidden = true;
-        panel.setAttribute("role", "listbox");
-        wrapper.appendChild(panel);
-
-        let timer;
-        let requestNumber = 0;
-        const close = () => {
-          panel.hidden = true;
-          panel.replaceChildren();
-          input.setAttribute("aria-expanded", "false");
-        };
-        const show = (items) => {
-          panel.replaceChildren();
-          items.forEach((item) => {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.className = "place-suggestion";
-            button.setAttribute("role", "option");
-            button.textContent = item.text;
-            button.addEventListener("click", () => {
-              input.value = item.text;
-              input.dispatchEvent(new Event("change", { bubbles: true }));
-              close();
-            });
-            panel.appendChild(button);
-          });
-          if (items.length) {
-            const attribution = document.createElement("div");
-            attribution.className = "place-powered";
-            attribution.textContent = "Powered by Google";
-            panel.appendChild(attribution);
-            panel.hidden = false;
-            input.setAttribute("aria-expanded", "true");
-          } else close();
-        };
-
-        input.addEventListener("input", () => {
-          clearTimeout(timer);
-          const query = input.value.trim();
-          const thisRequest = ++requestNumber;
-          if (query.length < 3) { close(); return; }
-          timer = setTimeout(async () => {
-            try {
-              const response = await AutocompleteSuggestion.fetchAutocompleteSuggestions({
-                input: query,
-                includedRegionCodes: ["ae"]
-              });
-              if (thisRequest !== requestNumber) return;
-              const items = (response.suggestions || [])
-                .filter((s) => s.placePrediction)
-                .slice(0, 6)
-                .map((s) => ({ text: s.placePrediction.text.toString() }));
-              show(items);
-            } catch (error) {
-              close();
-              console.warn("Place suggestions unavailable", error);
-            }
-          }, 250);
-        });
-        input.addEventListener("keydown", (event) => {
-          if (event.key === "Escape") close();
-          if (event.key === "ArrowDown" && !panel.hidden) {
-            event.preventDefault();
-            panel.querySelector("button")?.focus();
-          }
-        });
-        input.addEventListener("blur", () => setTimeout(close, 180));
-      });
-    } catch (error) {
-      console.warn("Google Places could not be initialized", error);
-    }
-  };
-
-  const googleScript = document.createElement("script");
-  googleScript.async = true;
-  googleScript.src = "https://maps.googleapis.com/maps/api/js?key=" +
-    encodeURIComponent(mapsKey) + "&v=weekly&loading=async&callback=initPrivateHirePlaces";
-  googleScript.onerror = () => console.warn("Google Maps could not be loaded");
-  document.head.appendChild(googleScript);
-})();
-</script>
+<script src="/service-quote.js?v=6" defer></script>
 <script src="/nav.js" defer></script>
 
-<script> window.chtlConfig = { chatbotId: "7684817995" } </script>
-<script async data-id="7684817995" id="chtl-script" type="text/javascript" src="https://chatling.ai/js/embed.js"></script>
+<script src="/optional-chat.js?v=1" defer></script>
 </body>
 </html>
