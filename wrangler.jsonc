@@ -6,7 +6,25 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
-    "run_worker_first": true
+    "run_worker_first": [
+      "/*",
+      "!/*.js",
+      "!/*.css",
+      "!/*.webp",
+      "!/*.jpg",
+      "!/*.jpeg",
+      "!/*.png",
+      "!/*.svg",
+      "!/*.ico",
+      "!/*.json",
+      "!/*.xml",
+      "!/*.txt",
+      "!/*.woff",
+      "!/*.woff2",
+      "!/*.gif",
+      "!/*.avif"
+    ],
+    "not_found_handling": "404-page"
   },
   "vars": {
     "GA4_MEASUREMENT_ID": "G-GC30N0FJBZ"
