@@ -1,26 +1,33 @@
+import {header,footer,mobileBar} from "./_site-shell.js";
+import {leadsEnabled,handleLead} from "./_lead.js";
+
+const security = h => {
+  h.set("Strict-Transport-Security","max-age=86400");
+  h.set("X-Content-Type-Options","nosniff");
+  h.set("Content-Security-Policy","object-src 'none'; base-uri 'self'; frame-ancestors 'none'");
+  return h;
+};
 export default {
   async fetch(request, env) {
+    const url = new URL(request.url);
+    if(url.pathname==="/api/lead")return handleLead(request,env);
     const response = await env.ASSETS.fetch(request);
     const contentType = response.headers.get("content-type") || "";
-    if (!contentType.includes("text/html")) return response;
-
+    if (!contentType.includes("text/html") || request.method==="HEAD" || (response.status>=300&&response.status<400)) return response;
     const html = await response.text();
     const key = env.GOOGLE_MAPS_API_KEY || "";
     let updatedHtml = html.replaceAll("__GOOGLE_MAPS_API_KEY__", key);
     const analyticsId = String(env.GA4_MEASUREMENT_ID || "").trim();
-    if (/^G-[A-Z0-9]+$/.test(analyticsId) && /<\/head>/i.test(updatedHtml)) {
-      updatedHtml = updatedHtml.replace(/<\/head>/i, `<meta name="phl-ga4-id" content="${analyticsId}">\n</head>`);
-    }
-
-    const headers = new Headers(response.headers);
-    headers.delete("content-length");
-    headers.delete("content-encoding");
-    headers.delete("etag");
-
-    return new Response(updatedHtml, {
-      status: response.status,
-      statusText: response.statusText,
-      headers
-    });
+    let extra='<link rel="stylesheet" href="/site-shell.css?v=1"><noscript><style>.phl-menu-toggle,.phl-guides-toggle,.phl-more-toggle{display:none!important}.phl-main-nav{display:flex!important;flex-wrap:wrap}.phl-guides-menu{display:block!important;position:static!important;max-height:none!important}.phl-more-links[hidden]{display:block!important}</style></noscript>';
+    if (/^G-[A-Z0-9]+$/.test(analyticsId)) extra += '<meta name="phl-ga4-id" content="'+analyticsId+'">';
+    if(leadsEnabled(env))extra += '<meta name="phl-lead-enabled" content="true">';
+    const headers=security(new Headers(response.headers));
+    headers.delete("content-length");headers.delete("content-encoding");headers.delete("etag");
+    return new HTMLRewriter()
+      .on("head",{element(e){e.append(extra,{html:true});}})
+      .on("body",{element(e){e.prepend(header,{html:true});e.append(footer.replace("© 2026","© "+new Date().getFullYear())+mobileBar,{html:true});}})
+      .on("body > header",{element(e){if(!(e.getAttribute("class")||"").split(/\s+/).includes("hero"))e.remove();}})
+      .on("body > footer",{element(e){e.remove();}})
+      .transform(new Response(updatedHtml,{status:response.status,statusText:response.statusText,headers}));
   }
 };
