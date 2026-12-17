@@ -37,7 +37,8 @@
       status.textContent=delivered?"Your direct enquiry has been sent. Continue to WhatsApp if you wish.":"We could not confirm direct delivery. Please send the message in WhatsApp.";
       const next=document.createElement("a");next.href=url;next.textContent=" Continue to WhatsApp";next.rel="noopener";status.appendChild(next);
       window.phlTrackEnquiry?.("quote_form_submit");
-      location.assign(url);return;
+      if (!delivered) location.assign(url);
+      return;
     }
     status.classList.add("ok");
     status.textContent="Your enquiry is ready. Please press Send in WhatsApp. This is not a confirmed booking.";
