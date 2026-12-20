@@ -24,6 +24,81 @@ const follow=!!document.querySelector('meta[name="phl-lead-enabled"][content="tr
 const submit=form.querySelector('[type=submit]'),status=$("quoteStatus");
 const returning=()=>mode==="transfer"&&$("round").checked;
 const money=n=>"AED "+n.toLocaleString("en-US");
+const book=$("book");
+const first=form.querySelector('[data-step="0"]');
+const firstNext=first.querySelector("[data-next]");
+const extras=document.createElement("details");
+extras.className="qExtras";
+extras.innerHTML='<summary>Additional options</summary>';
+firstNext.before(extras);
+for(const id of ["seat","flight","itinerary"])extras.append(form.querySelector('label[for="'+id+'"]'),$(id));
+const actions=form.querySelector(".qActions");
+actions.prepend($("qFare"));
+const firstBar=document.createElement("div");
+firstBar.className="qFirstBar";
+firstNext.before(firstBar);firstBar.append(firstNext);
+const icons={
+ pickup:"M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1116 0M15 10a3 3 0 11-6 0 3 3 0 016 0",
+ drop:"M5 21V4m0 0c5-5 9 5 15 0v10c-6 5-10-5-15 0",
+ date:"M4 5h16v16H4zM4 10h16M8 3v4M16 3v4",
+ time:"M21 12a9 9 0 11-18 0 9 9 0 0118 0M12 7v5l4 2",
+ pax:"M13 8a4 4 0 11-8 0 4 4 0 018 0M2 21a7 6 0 0114 0M17 5a4 4 0 010 7m1 3q4 1 4 6",
+ bags:"M4 7h16v13H4zM9 7V3h6v4M8 11v5m8-5v5M7 20v2m10-2v2"
+};
+function icon(key){
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+ svg.setAttribute("viewBox","0 0 24 24");svg.setAttribute("aria-hidden","true");svg.setAttribute("class","qIcon");
+ const path=document.createElementNS(svg.namespaceURI,"path");path.setAttribute("d",icons[key]);svg.append(path);return svg;
+}
+for(const id of Object.keys(icons))form.querySelector('label[for="'+id+'"]').prepend(icon(id));
+for(const [i,item] of all(".qSteps span").entries()){
+ item.dataset.number=i+1;item.textContent=item.textContent.replace(/^\d+ /,"");
+}
+const filterBar=document.createElement("div");
+filterBar.className="qFilters";filterBar.setAttribute("role","group");filterBar.setAttribute("aria-label","Filter vehicles");
+$("qCars").before(filterBar);
+function category(car){
+ if(!car)return "All";
+ if(["bmw-7-series","mercedes-s500"].includes(car[1]))return "VIP";
+ return ["toyota-highlander","exeed-rx","exeed-vx","gmc-yukon"].includes(car[1])?"SUV":"Sedan";
+}
+function filterCars(type){
+ for(const button of filterBar.children)button.setAttribute("aria-pressed",String(type===button.textContent));
+ for(const b of $("qCars").children)b.hidden=type!=="All"&&b.dataset.type!==type&&!(type==="Sedan"&&b.dataset.type==="VIP");
+}
+for(const type of ["All","Sedan","SUV","VIP"]){
+ const button=document.createElement("button");button.type="button";button.textContent=type;
+ button.addEventListener("click",()=>filterCars(type));filterBar.append(button);
+}
+const review=document.createElement("div");
+review.className="qSummary";
+review.innerHTML='<div class="qVehicle"><div><small>Vehicle preference</small><strong></strong></div></div><div class="qTotal"><span>Estimated fare</span><strong></strong></div><ul><li>Fuel and road tolls included</li><li>Free cancellation at least 24 hours before pickup</li></ul>';
+$("qReview").before(review);review.querySelector(".qTotal").before($("qReview"));
+function renderReview(){
+ const vehicle=review.querySelector(".qVehicle");
+ vehicle.querySelector("strong").textContent=chosen?.[0]||"Please recommend a vehicle";
+ vehicle.querySelector("img")?.remove();
+ if(chosen){
+   const img=new Image();img.src="/images/fleet/"+chosen[1]+".webp";img.alt="";vehicle.prepend(img);
+ }
+ review.querySelector(".qTotal strong").textContent=estimate(chosen).split(" · ")[0];
+ const data=details();
+ const rows=$("qReview");rows.replaceChildren();
+ const names={Pickup:"pickup",Destination:"drop",Date:"date",Time:"time",Passengers:"pax",Luggage:"bags"};
+ for(let [key,v] of Object.entries(data)){
+   if(["Vehicle preference","Estimated fare"].includes(key))continue;
+   const row=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");
+   if(names[key])dt.append(icon(names[key]));
+   if(key==="Date")v=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(v+"T00:00:00Z"));
+   dt.append(key==="Time"?"Time (UAE)":key);dd.textContent=v;row.append(dt,dd);rows.append(row);
+ }
+}
+if("IntersectionObserver" in window){
+ const observer=new IntersectionObserver(([entry])=>{
+   document.body.classList.toggle("phl-quoting",entry.isIntersecting);
+ });
+ observer.observe(form);
+}
 function estimate(car){
  if(returning()||value("pax")==="7+")return "Custom quote";
  let price;
@@ -52,7 +127,12 @@ function sync(){
  $("qFollow").hidden=!follow;
  $("qContact").hidden=!(follow&&$("consent").checked);
  submit.textContent=$("qContact").hidden?"Continue to WhatsApp":"Send enquiry";
- $("qFare").textContent=step===0&&!chosen?"":(chosen?chosen[0]+" · ":"")+estimate(chosen);
+ const fare=$("qFare");
+ if(step===0&&fare.parentElement!==firstBar)firstBar.prepend(fare);
+ if(step===1&&fare.parentElement!==actions)actions.prepend(fare);
+ fare.hidden=step===2;
+ const display=step===0&&!chosen?"":(chosen?chosen[0]:"Help me choose")+" · "+estimate(chosen).split(" · ")[0];
+ if(fare.textContent!==display)fare.textContent=display;
 }
 function validate(){
  sync();
@@ -63,6 +143,7 @@ function validate(){
    if(el.id==="time"&&value("date")+"T"+value("time")<current())el.setCustomValidity("Choose a future time in the UAE.");
    if(el.id==="rtime"&&value("rdate")+"T"+value("rtime")<=value("date")+"T"+value("time"))el.setCustomValidity("Return pickup must be after your first pickup.");
    if(el.id==="phlLeadContact"&&!/^(?:\+?[0-9][0-9 ()-]{5,24}|[^\s@]+@[^\s@]+\.[^\s@]+)$/.test(el.value.trim()))el.setCustomValidity("Enter your phone number or email.");
+   if(!el.validity.valid&&extras.contains(el))extras.open=true;
    if(!el.reportValidity())return false;
  }
  return true;
@@ -85,12 +166,12 @@ function details(){
 function showCars(){
  $("qCars").replaceChildren();
  for(const car of [null,...models]){
-   const b=document.createElement("button");b.type="button";
+   const b=document.createElement("button");b.type="button";b.dataset.type=category(car);
    if(car){
      const img=new Image();img.src="/images/fleet/"+car[1]+".webp";img.alt="";img.width=512;img.height=341;b.append(img);
    }
    const title=document.createElement("span"),price=document.createElement("small");
-   title.textContent=car?.[0]||"Help me choose";price.textContent=estimate(car);
+   title.textContent=car?.[0]||"Help me choose";price.textContent=estimate(car).split(" · ")[0];
    b.append(title,price);b.setAttribute("aria-pressed",String(chosen===car));
    b.addEventListener("click",()=>{
      chosen=car;
@@ -99,6 +180,7 @@ function showCars(){
    });
    $("qCars").append(b);
  }
+ filterCars("All");
 }
 function lines(data){
  return Object.entries(data).map(([k,v])=>[k==="Time"?"Time (UAE)":k,v]);
@@ -107,21 +189,17 @@ function show(next,scroll=true){
  if(sending)return;
  step=next;status.replaceChildren();
  all("[data-step]").forEach((el,i)=>el.hidden=i!==step);
- all(".qSteps span").forEach((el,i)=>{if(i===step)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current")});
+ all(".qSteps span").forEach((el,i)=>{el.classList.toggle("qDone",i<step);if(i===step)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current")});
  form.querySelector(".qActions").hidden=step===0;
  form.querySelector(".qActions [data-next]").hidden=step!==1;
  submit.hidden=step!==2;
  if(step===1)showCars();
- if(step===2){
-   $("qReview").replaceChildren();
-   for(const [k,v] of lines(details())){
-     const row=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");
-     dt.textContent=k;dd.textContent=v;row.append(dt,dd);$("qReview").append(row);
-   }
- }
+ if(step===2)renderReview();
+ const note=book.querySelector(":scope > h2 + .note");
+ if(note)note.hidden=step!==0;
  sync();
  if(scroll){
-   const heading=form.querySelector("[aria-current]");heading.tabIndex=-1;heading.focus({preventScroll:true});
+   const heading=form.querySelector(".qSteps [aria-current]");heading.tabIndex=-1;heading.focus({preventScroll:true});
    $("book").scrollIntoView({block:"start"});
  }
 }
