@@ -13,8 +13,8 @@ const models=[
  ["BYD Han","byd-han",330,null,850],
  ["Toyota Highlander","toyota-highlander",330,255,850],
  ["EXEED RX","exeed-rx",330,null,850],
- ["EXEED VX","exeed-vx",null,null,null],
- ["GMC Yukon","gmc-yukon",605,null,null],
+ ["EXEED VX","exeed-vx",null,null,950],
+ ["GMC Yukon XL","gmc-yukon",605,null,1500],
  ["BMW 5 Series","bmw-5-series",440,375,1250],
  ["BMW 7 Series","bmw-7-series",860,720,2400],
  ["Mercedes-Benz S500","mercedes-s500",860,720,2400]
