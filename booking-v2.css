@@ -162,3 +162,6 @@ body.phl-quoting .phl-analytics-box:not([hidden]){position:static;margin:18px au
  .phl-home .signature:has(+.quote-panel) .intro{margin-bottom:12px}
  .phl-home .quote-panel #book>h2{font-size:26px!important}
 }
+
+#quoteForm #driveEstimate:not([hidden]){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;background:#fdf6e8;color:#142a42;font:600 14px/1.5 system-ui,sans-serif;padding:9px 8px;margin:-7px 0 15px;border-radius:12px;text-align:center}
+#quoteForm #driveEstimate span{color:#454545;font:500 13px/1.5 Arial,sans-serif;white-space:nowrap}

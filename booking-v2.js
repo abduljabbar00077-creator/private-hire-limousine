@@ -165,6 +165,53 @@ function estimate(car){
  const n=basePrice(car);
  return n?((mode==="day"&&car?"":"From ")+money(n+fee())):"Custom quote";
 }
+// Keep only the current transfer in memory. Route estimates never set fares.
+const drive=document.createElement("div");
+drive.id="driveEstimate";
+drive.setAttribute("role","status");
+drive.hidden=true;
+$("tripBrief").after(drive);
+let lastDrive=null;
+function selectedPlace(id){
+ const input=$(id);
+ return input.value===input.dataset.placeLabel ? input.dataset.placeId : "";
+}
+function driveKey(){
+ const a=selectedPlace("pickup"),b=selectedPlace("drop");
+ return mode==="transfer" && a && b && a!==b ? JSON.stringify([a,b]) : "";
+}
+function displayDrive(){
+ const visible=step>=2 && lastDrive?.key===driveKey() && lastDrive.text;
+ drive.hidden=!visible;
+ if(!visible){drive.replaceChildren();return}
+ const source=document.createElement("span");
+ source.textContent="Google Maps";
+ source.setAttribute("translate","no");
+ drive.replaceChildren((returning()?"Outbound":"Drive")+" estimate · "+lastDrive.text,source);
+}
+async function requestDrive(){
+ const key=driveKey();
+ if(!key || lastDrive?.key===key)return;
+ const current=lastDrive={key,text:""};
+ try{
+  const [{Route},{Place}]=await Promise.all(["routes","places"].map(name=>google.maps.importLibrary(name)));
+  if(current!==lastDrive || key!==driveKey() || step<2){if(current===lastDrive)lastDrive=null;return}
+  const [origin,destination]=JSON.parse(key).map(id=>new Place({id}));
+  const {routes}=await Route.computeRoutes({
+   origin,destination,travelMode:"DRIVING",routingPreference:"TRAFFIC_UNAWARE",
+   fields:["distanceMeters","durationMillis"]
+  });
+  const {distanceMeters:m,durationMillis:ms}=routes?.[0]||{};
+  if(current!==lastDrive || !Number.isFinite(m) || !Number.isFinite(ms) || m<=0 || ms<=0)return;
+  const minutes=Math.ceil(ms/60000);
+  const duration=[minutes>=60?Math.floor(minutes/60)+" hr":"",minutes%60?minutes%60+" min":""].filter(Boolean).join(" ");
+  current.text=(m<1000?Math.round(m)+" m":Math.round(m/100)/10+" km")+" · "+duration;
+  displayDrive();
+ }catch{
+  // Quota, network or authorization errors must never interrupt a quotation.
+  if(current===lastDrive)lastDrive=null;
+ }
+}
 function sync(){
  for(const b of all("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
  for(const a of document.querySelectorAll("[data-tour-car]")){
@@ -188,6 +235,7 @@ function sync(){
  if(fare.textContent!==display)fare.textContent=display;
  $("tripBrief").hidden=step===0||step===4;
  $("tripBrief").textContent=[value("pickup")+(mode==="transfer"?" → "+value("drop"):""),step>=2?[urgent?"Urgent":scheduled?dateText(scheduled):"",qty.pax+" pax",qty.bags+(qty.bags===1?" bag":" bags")].join(" · "):""].filter(Boolean).join("\n");
+ displayDrive();
 }
 function validate(){
  sync();
@@ -262,7 +310,7 @@ function show(n,scroll=true){
  all(".qSteps span").forEach((e,i)=>{e.classList.toggle("qDone",i<step);if(i===step)e.setAttribute("aria-current","step");else e.removeAttribute("aria-current")});
  $("qBack").hidden=step===0;next.hidden=step===4;submit.hidden=step!==4;
  next.textContent=["Continue","See prices","Continue","Review quote",""][step];
- if(step===2)showCars();
+ if(step===2){showCars();requestDrive()}
  if(step===3){
   const target=$("selectedCar");target.replaceChildren();
   if(chosen){const img=new Image();img.src="/images/fleet/"+chosen[1]+".webp";img.alt="";target.append(img)}
@@ -426,10 +474,12 @@ show(0,false);
         input.setAttribute("aria-autocomplete", "list");
         input.setAttribute("aria-expanded", "false");
 
+        const hadFocus = document.activeElement === input;
         const wrapper = document.createElement("div");
         wrapper.className = "place-field";
         input.parentNode.insertBefore(wrapper, input);
         wrapper.appendChild(input);
+        if (hadFocus) input.focus({ preventScroll: true });
 
         const panel = document.createElement("div");
         panel.className = "place-suggestions";
@@ -453,6 +503,10 @@ show(0,false);
             button.setAttribute("role", "option");
             button.textContent = item.text;
             button.addEventListener("click", () => {
+              ++requestNumber;
+              clearTimeout(timer);
+              input.dataset.placeId = item.id || "";
+              input.dataset.placeLabel = item.text;
               input.value = item.text;
               input.dispatchEvent(new Event("change", { bubbles: true }));
               input.focus();close();
@@ -471,6 +525,9 @@ show(0,false);
 
         input.addEventListener("input", () => {
           clearTimeout(timer);
+          delete input.dataset.placeId;
+          delete input.dataset.placeLabel;
+          close();
           const query = input.value.trim();
           const thisRequest = ++requestNumber;
           if (query.length < 3) { close(); return; }
@@ -484,7 +541,7 @@ show(0,false);
               const items = (response.suggestions || [])
                 .filter((s) => s.placePrediction)
                 .slice(0, 6)
-                .map((s) => ({ text: s.placePrediction.text.toString() }));
+                .map((s) => ({ id: s.placePrediction.placeId, text: s.placePrediction.text.toString() }));
               show(items);
             } catch (error) {
               close();
