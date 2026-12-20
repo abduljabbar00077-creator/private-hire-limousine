@@ -26,15 +26,14 @@ const returning=()=>mode==="transfer"&&$("round").checked;
 const money=n=>"AED "+n.toLocaleString("en-US");
 function estimate(car){
  if(returning()||value("pax")==="7+")return "Custom quote";
- if(mode==="day"&&["auh","dub"].includes(value("package"))){
-   const base=value("package")==="auh"?799:819;
-   return car?"Tour base "+money(base)+" · vehicle price on request":"Tour base "+money(base)+" · up to 8 hours";
- }
  let price;
- if(mode==="day"&&value("package")==="day")price=car?.[4];
+ if(mode==="day"&&["day","auh","dub"].includes(value("package"))){
+   if(!car)return "From AED 800 · 10 hours · 400 km";
+   price=car[4];
+ }
  if(mode==="hour"&&value("qCity")==="Dubai"&&Number(value("hours"))===2)price=car?.[3];
  if(mode==="transfer"&&["ad","dxb"].includes(value("qRoute")))price=car?.[2];
- return price?(mode==="day"?money(price)+" · 10 hours":"From "+money(price)):"Custom quote";
+ return price?(mode==="day"?money(price)+" · 10 hours · 400 km":"From "+money(price)):"Custom quote";
 }
 function current(){
  const parts=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dubai",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
@@ -42,6 +41,10 @@ function current(){
 }
 function sync(){
  for(const b of all("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
+ for(const link of document.querySelectorAll("[data-tour-car]")){
+   if(mode==="day"&&link.dataset.tourCar===chosen?.[0]&&value("package")===(path.includes("abu-dhabi")?"auh":"dub"))link.setAttribute("aria-current","true");
+   else link.removeAttribute("aria-current");
+ }
  $("qTransfer").hidden=$("returnBlock").hidden=mode!=="transfer";
  $("qHourly").hidden=mode!=="hour";$("qDaily").hidden=mode!=="day";
  $("returnFields").hidden=!returning();
@@ -141,6 +144,9 @@ if(path.includes("full-day-tour"))preset("day",path.includes("abu-dhabi")?"auh":
 else if(path.includes("airport-transfer"))preset("transfer","arrival");
 else if(path.includes("dubai-to-abu-dhabi-limousine"))preset("transfer","reverse");
 else if(path.includes("abu-dhabi-limousine"))$("qCity").value="Abu Dhabi";
+for(const link of document.querySelectorAll("[data-tour-car]")){
+ link.addEventListener("click",()=>preset("day",path.includes("abu-dhabi")?"auh":"dub",link.dataset.tourCar));
+}
 for(const link of document.querySelectorAll("a[data-fare]")){
  link.addEventListener("click",()=>{
    if(sending)return;
@@ -187,6 +193,15 @@ function whatsappURL(data){
 document.addEventListener("click",event=>{
  const link=event.target.closest?.('a[href^="https://wa.me/971508361599"]');
  if(!link||event.defaultPrevented||form.contains(link))return;
+ if(link.matches("#tourWa,#tourWa2")){
+   if(!chosen)return;
+   const city=link.id==="tourWa"?"Abu Dhabi":"Dubai";
+   const data=mode==="day"&&value("package")===(link.id==="tourWa"?"auh":"dub")?details():{
+     "Vehicle preference":chosen[0],"Tour package":city+" tour · 10 hours · 400 km",
+     "Estimated fare":chosen[4]?money(chosen[4]):"Custom quote"
+   };
+   event.preventDefault();track("whatsapp_handoff");window.open(whatsappURL(data),"_blank","noopener");return;
+ }
  if(!link.matches(".phl-mobile-wa,.phl-whatsapp,.phl-site-footer a,.hero-action,#waBtn,#waFloat,.floating-wa,.wa,.btn.ghost"))return;
  if(!chosen&&!step&&!["pickup","drop","date","time","pax","itinerary","flight"].some(value))return;
  const url=whatsappURL(details());
