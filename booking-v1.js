@@ -172,6 +172,29 @@ for(const link of document.querySelectorAll("a.route-link")){
    if(!value("pickup")&&/^(AUH |Abu Dhabi airport)/.test(route))$("pickup").value="Zayed International Airport (AUH)";
  });
 }
+function whatsappURL(data){
+ const car=data["Vehicle preference"];
+ const intro=car==="Please advise"
+   ?"Hello Private Hire Limousine, please recommend a vehicle and send me a quotation."
+   :"Hello Private Hire Limousine, please send me a quotation for the "+car+".";
+ const fare=data["Estimated fare"];
+ const body=lines(data).filter(([key])=>!["Vehicle preference","Estimated fare"].includes(key));
+ const message=[intro, fare==="Custom quote"?"Please confirm the fare and availability.":"Estimated fare: "+fare,
+   "",...body.map(([key,v])=>key+": "+v)].join("\n");
+ return "https://wa.me/971508361599?text="+encodeURIComponent(message);
+}
+// Build the shortcut at tap time so switching vehicles or editing a trip never leaves a stale quote.
+document.addEventListener("click",event=>{
+ const link=event.target.closest?.('a[href^="https://wa.me/971508361599"]');
+ if(!link||event.defaultPrevented||form.contains(link))return;
+ if(!link.matches(".phl-mobile-wa,.phl-whatsapp,.phl-site-footer a,.hero-action,#waBtn,#waFloat,.floating-wa,.wa,.btn.ghost"))return;
+ if(!chosen&&!step&&!["pickup","drop","date","time","pax","itinerary","flight"].some(value))return;
+ const url=whatsappURL(details());
+ event.preventDefault();
+ track("whatsapp_handoff");
+ if(link.target==="_blank")window.open(url,"_blank","noopener");
+ else location.assign(url);
+});
 form.addEventListener("submit",async e=>{
  e.preventDefault();
  if(sending)return;
@@ -179,8 +202,7 @@ form.addEventListener("submit",async e=>{
  if(value("date")+"T"+value("time")<current()){show(0);validate();return}
  if(!validate())return;
  const data=details();
- const msg=["Hello, I would like a chauffeur quotation.","",...lines(data).map(([k,v])=>k+": "+v)].join("\n");
- const url="https://wa.me/971508361599?text="+encodeURIComponent(msg);
+ const url=whatsappURL(data);
  const link=document.createElement("a");link.href=url;link.textContent="Continue to WhatsApp";link.rel="noopener";
  track("quote_form_submit");
  if(follow&&$("consent").checked){
