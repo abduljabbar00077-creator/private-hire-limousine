@@ -1,0 +1,326 @@
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id),form=$("quoteForm");
+if(!form)return;
+const all=selector=>Array.from(form.querySelectorAll(selector));
+const track=event=>window.phlTrackEnquiry?.(event);
+const value=id=>$(id).value.trim();
+const label=id=>$(id).selectedOptions[0].textContent;
+const path=location.pathname;
+const models=[
+ // vehicle, image, intercity/DXB, two hours Dubai, 10h/400km
+ ["Lexus ES300","lexus-es300",310,240,800],
+ ["BYD Han","byd-han",330,null,850],
+ ["Toyota Highlander","toyota-highlander",330,255,850],
+ ["EXEED RX","exeed-rx",330,null,850],
+ ["EXEED VX","exeed-vx",null,null,null],
+ ["GMC Yukon","gmc-yukon",605,null,null],
+ ["BMW 5 Series","bmw-5-series",440,375,1250],
+ ["BMW 7 Series","bmw-7-series",860,720,2400],
+ ["Mercedes-Benz S500","mercedes-s500",860,720,2400]
+];
+let mode="transfer",step=0,chosen=null,sending=false,service="";
+const follow=!!document.querySelector('meta[name="phl-lead-enabled"][content="true"]');
+const submit=form.querySelector('[type=submit]'),status=$("quoteStatus");
+const returning=()=>mode==="transfer"&&$("round").checked;
+const money=n=>"AED "+n.toLocaleString("en-US");
+function estimate(car){
+ if(returning()||value("pax")==="7+")return "Custom quote";
+ if(mode==="day"&&["auh","dub"].includes(value("package"))){
+   const base=value("package")==="auh"?799:819;
+   return car?"Tour base "+money(base)+" · vehicle price on request":"Tour base "+money(base)+" · up to 8 hours";
+ }
+ let price;
+ if(mode==="day"&&value("package")==="day")price=car?.[4];
+ if(mode==="hour"&&value("qCity")==="Dubai"&&Number(value("hours"))===2)price=car?.[3];
+ if(mode==="transfer"&&["ad","dxb"].includes(value("qRoute")))price=car?.[2];
+ return price?(mode==="day"?money(price)+" · 10 hours":"From "+money(price)):"Custom quote";
+}
+function current(){
+ const parts=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dubai",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ return parts.year+"-"+parts.month+"-"+parts.day+"T"+parts.hour+":"+parts.minute;
+}
+function sync(){
+ for(const b of all("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
+ $("qTransfer").hidden=$("returnBlock").hidden=mode!=="transfer";
+ $("qHourly").hidden=mode!=="hour";$("qDaily").hidden=mode!=="day";
+ $("returnFields").hidden=!returning();
+ $("date").min=current().slice(0,10);$("rdate").min=value("date")||$("date").min;
+ $("qFollow").hidden=!follow;
+ $("qContact").hidden=!(follow&&$("consent").checked);
+ submit.textContent=$("qContact").hidden?"Continue to WhatsApp":"Send enquiry";
+ $("qFare").textContent=step===0&&!chosen?"":(chosen?chosen[0]+" · ":"")+estimate(chosen);
+}
+function validate(){
+ sync();
+ for(const el of all("input,select,textarea")){
+   el.setCustomValidity("");
+   if(el.closest("[hidden]"))continue;
+   if(el.required&&!el.value.trim())el.setCustomValidity("Please complete this field.");
+   if(el.id==="time"&&value("date")+"T"+value("time")<current())el.setCustomValidity("Choose a future time in the UAE.");
+   if(el.id==="rtime"&&value("rdate")+"T"+value("rtime")<=value("date")+"T"+value("time"))el.setCustomValidity("Return pickup must be after your first pickup.");
+   if(el.id==="phlLeadContact"&&!/^(?:\+?[0-9][0-9 ()-]{5,24}|[^\s@]+@[^\s@]+\.[^\s@]+)$/.test(el.value.trim()))el.setCustomValidity("Enter your phone number or email.");
+   if(!el.reportValidity())return false;
+ }
+ return true;
+}
+function details(){
+ const data={
+ "Service type":mode==="transfer"?(returning()?"Return transfer":"One-way transfer"):mode==="day"?"Full day":"Hourly hire in "+value("qCity"),
+ "Transfer type":mode==="transfer"?label("qRoute"):"",
+ "Tour package":mode==="day"?label("package"):"",
+ Duration:mode==="hour"?value("hours")+" hours":"",
+ Pickup:value("pickup"),Destination:value("drop"),Date:value("date"),Time:value("time"),
+ "Return pickup":returning()?value("rdate")+" "+value("rtime")+" UAE · reverse journey":"",
+ Passengers:value("pax"),Luggage:value("bags")?value("bags")+" bags":"",
+ "Child seat":value("seat"),"Flight number":value("flight"),
+ "Vehicle preference":chosen?.[0]||"Please advise",
+ Itinerary:value("itinerary"),"Journey notes":service,"Estimated fare":estimate(chosen)
+ };
+ return Object.fromEntries(Object.entries(data).filter(([,v])=>v));
+}
+function showCars(){
+ $("qCars").replaceChildren();
+ for(const car of [null,...models]){
+   const b=document.createElement("button");b.type="button";
+   if(car){
+     const img=new Image();img.src="/images/fleet/"+car[1]+".webp";img.alt="";img.width=512;img.height=341;b.append(img);
+   }
+   const title=document.createElement("span"),price=document.createElement("small");
+   title.textContent=car?.[0]||"Help me choose";price.textContent=estimate(car);
+   b.append(title,price);b.setAttribute("aria-pressed",String(chosen===car));
+   b.addEventListener("click",()=>{
+     chosen=car;
+     for(const item of all("#qCars button"))item.setAttribute("aria-pressed",String(item===b));
+     sync();
+   });
+   $("qCars").append(b);
+ }
+}
+function lines(data){
+ return Object.entries(data).map(([k,v])=>[k==="Time"?"Time (UAE)":k,v]);
+}
+function show(next,scroll=true){
+ if(sending)return;
+ step=next;status.replaceChildren();
+ all("[data-step]").forEach((el,i)=>el.hidden=i!==step);
+ all(".qSteps span").forEach((el,i)=>{if(i===step)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current")});
+ form.querySelector(".qActions").hidden=step===0;
+ form.querySelector(".qActions [data-next]").hidden=step!==1;
+ submit.hidden=step!==2;
+ if(step===1)showCars();
+ if(step===2){
+   $("qReview").replaceChildren();
+   for(const [k,v] of lines(details())){
+     const row=document.createElement("div"),dt=document.createElement("dt"),dd=document.createElement("dd");
+     dt.textContent=k;dd.textContent=v;row.append(dt,dd);$("qReview").append(row);
+   }
+ }
+ sync();
+ if(scroll){
+   const heading=form.querySelector("[aria-current]");heading.tabIndex=-1;heading.focus({preventScroll:true});
+   $("book").scrollIntoView({block:"start"});
+ }
+}
+function advance(){if(step<2&&validate())show(step+1)}
+for(const b of all("[data-next]")){b.disabled=false;b.addEventListener("click",advance)}
+$("qBack").addEventListener("click",()=>show(step-1));
+for(const b of all("[data-mode]"))b.addEventListener("click",()=>{mode=b.dataset.mode;service="";sync()});
+form.addEventListener("input",()=>track("quote_started"),{once:true});
+form.addEventListener("change",e=>{if(["qRoute","package","qCity"].includes(e.target.id))service="";sync()});
+form.addEventListener("input",e=>{e.target.setCustomValidity?.("");sync()});
+form.addEventListener("keydown",e=>{if(e.key==="Enter"&&step<2&&e.target.tagName==="INPUT"&&!e.isComposing){e.preventDefault();advance()}});
+function preset(type,kind,model,notes=""){
+ if(sending)return;
+ mode=type;service=notes;
+ if(kind)$(type==="day"?"package":"qRoute").value=kind;
+ if(model)chosen=models.find(c=>c[0]===model)||null;
+ show(0,false);
+}
+if(path.includes("full-day-tour"))preset("day",path.includes("abu-dhabi")?"auh":"dub");
+else if(path.includes("airport-transfer"))preset("transfer","arrival");
+else if(path.includes("dubai-to-abu-dhabi-limousine"))preset("transfer","reverse");
+else if(path.includes("abu-dhabi-limousine"))$("qCity").value="Abu Dhabi";
+for(const link of document.querySelectorAll("a[data-fare]")){
+ link.addEventListener("click",()=>{
+   if(sending)return;
+   if(link.dataset.fare==="hour"){
+     $("qCity").value="Dubai";$("hours").value="2";preset("hour");
+   }else preset("transfer",link.dataset.fare);
+ });
+}
+for(const link of document.querySelectorAll(".fleet-quote,.day-rate")){
+ const model=link.closest(".fleet-card")?.querySelector("h4")?.textContent.trim();
+ if(!models.some(c=>c[0]===model))continue;
+ link.href="#book";link.removeAttribute("target");
+ link.addEventListener("click",()=>link.matches(".day-rate")?preset("day","day",model):preset(mode,null,model,service));
+}
+for(const link of document.querySelectorAll("[data-svc]")){
+ link.addEventListener("click",()=>{
+   const name=link.dataset.svc;
+   if(/Hour/.test(name))preset("hour",null,null,name);
+   else if(/Full-Day|Sightseeing/.test(name))preset("day",/Sightseeing/.test(name)?"custom":"day",null,name);
+   else preset("transfer",/Airport/.test(name)?"arrival":"custom",null,name);
+ });
+}
+for(const link of document.querySelectorAll("#tour a[href='#book'],#dubai-tour a[href='#book']"))link.addEventListener("click",()=>preset("day",link.closest("#tour")?"auh":"dub"));
+for(const link of document.querySelectorAll("a.route-link")){
+ link.addEventListener("click",()=>{
+   const route=link.closest("article")?.querySelector("h3")?.textContent.trim()||"";
+   preset("transfer","arrival",null,route);
+   if(!value("pickup")&&route.startsWith("DXB "))$("pickup").value="Dubai International Airport (DXB)";
+   if(!value("pickup")&&/^(AUH |Abu Dhabi airport)/.test(route))$("pickup").value="Zayed International Airport (AUH)";
+ });
+}
+form.addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(sending)return;
+ if(step<2)return advance();
+ if(value("date")+"T"+value("time")<current()){show(0);validate();return}
+ if(!validate())return;
+ const data=details();
+ const msg=["Hello, I would like a chauffeur quotation.","",...lines(data).map(([k,v])=>k+": "+v)].join("\n");
+ const url="https://wa.me/971508361599?text="+encodeURIComponent(msg);
+ const link=document.createElement("a");link.href=url;link.textContent="Continue to WhatsApp";link.rel="noopener";
+ track("quote_form_submit");
+ if(follow&&$("consent").checked){
+   sending=true;submit.disabled=$("qBack").disabled=$("consent").disabled=$("phlLeadContact").disabled=true;
+   status.textContent="Sending your enquiry…";
+   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),7000);
+   let sent=false;
+   try{
+     const response=await fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,contact:value("phlLeadContact"),consent:true,website:value("website"),page:path}),signal:ctrl.signal});
+     sent=response.ok&&(await response.json()).ok===true;
+   }catch{}finally{
+     clearTimeout(timer);sending=false;submit.disabled=$("qBack").disabled=$("consent").disabled=$("phlLeadContact").disabled=false;
+   }
+   track(sent?"lead_email_success":"lead_email_unconfirmed");
+   status.textContent=sent?"Enquiry received. We’ll contact you with a quote. WhatsApp is optional. ":"Delivery unconfirmed. Please continue on WhatsApp and press Send. ";
+   status.append(link);
+   if(!sent){track("whatsapp_handoff");location.assign(url)}
+ }else{
+   status.textContent="Press Send in WhatsApp to request your quote. ";status.append(link);
+   track("whatsapp_handoff");window.open(url,"_blank","noopener");
+ }
+});
+show(0,false);
+})();
+(() => {
+  const form = document.getElementById("quoteForm");
+  if (!form) return;
+  const mapsKey = form.dataset.mapsKey || "";
+  if (!mapsKey || mapsKey === "__GOOGLE_MAPS_API_KEY__") return;
+
+  window.initPrivateHirePlaces = async () => {
+    try {
+      const { AutocompleteSuggestion } = await google.maps.importLibrary("places");
+      ["pickup", "drop"].forEach((id) => {
+        const input = document.getElementById(id);
+        if (!input || input.dataset.placesReady) return;
+        input.dataset.placesReady = "true";
+        input.setAttribute("role", "combobox");
+        input.setAttribute("aria-autocomplete", "list");
+        input.setAttribute("aria-expanded", "false");
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "place-field";
+        input.parentNode.insertBefore(wrapper, input);
+        wrapper.appendChild(input);
+
+        const panel = document.createElement("div");
+        panel.className = "place-suggestions";
+        panel.hidden = true;
+        panel.setAttribute("role", "listbox");
+        wrapper.appendChild(panel);
+
+        let timer;
+        let requestNumber = 0;
+        const close = () => {
+          panel.hidden = true;
+          panel.replaceChildren();
+          input.setAttribute("aria-expanded", "false");
+        };
+        const show = (items) => {
+          panel.replaceChildren();
+          items.forEach((item) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "place-suggestion";
+            button.setAttribute("role", "option");
+            button.textContent = item.text;
+            button.addEventListener("click", () => {
+              input.value = item.text;
+              input.dispatchEvent(new Event("change", { bubbles: true }));
+              input.focus();close();
+            });
+            panel.appendChild(button);
+          });
+          if (items.length) {
+            const attribution = document.createElement("div");
+            attribution.className = "place-powered";
+            attribution.textContent = "Powered by Google";
+            panel.appendChild(attribution);
+            panel.hidden = false;
+            input.setAttribute("aria-expanded", "true");
+          } else close();
+        };
+
+        input.addEventListener("input", () => {
+          clearTimeout(timer);
+          const query = input.value.trim();
+          const thisRequest = ++requestNumber;
+          if (query.length < 3) { close(); return; }
+          timer = setTimeout(async () => {
+            try {
+              const response = await AutocompleteSuggestion.fetchAutocompleteSuggestions({
+                input: query,
+                includedRegionCodes: ["ae"]
+              });
+              if (thisRequest !== requestNumber) return;
+              const items = (response.suggestions || [])
+                .filter((s) => s.placePrediction)
+                .slice(0, 6)
+                .map((s) => ({ text: s.placePrediction.text.toString() }));
+              show(items);
+            } catch (error) {
+              close();
+              console.warn("Place suggestions unavailable", error);
+            }
+          }, 250);
+        });
+        input.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") close();
+          if (event.key === "ArrowDown" && !panel.hidden) {
+            event.preventDefault();
+            panel.querySelector("button")?.focus();
+          }
+        });
+        panel.id=id+"-suggestions";input.setAttribute("aria-controls",panel.id);
+        wrapper.addEventListener("focusout",()=>setTimeout(()=>{if(!wrapper.contains(document.activeElement)){++requestNumber;clearTimeout(timer);close();}},0));
+        panel.addEventListener("keydown",event=>{const options=Array.from(panel.querySelectorAll("button"));const i=options.indexOf(document.activeElement);if(event.key==="Escape"){event.preventDefault();input.focus();close();}else if(event.key==="ArrowDown"||event.key==="ArrowUp"){event.preventDefault();const next=i+(event.key==="ArrowDown"?1:-1);if(next<0)input.focus();else options[Math.min(next,options.length-1)]?.focus();}});
+        if (document.activeElement === input && input.value.trim().length >= 3) input.dispatchEvent(new Event("input"));
+      });
+    } catch (error) {
+      console.warn("Google Places could not be initialized", error);
+    }
+  };
+
+  let requested = false;
+  const loadMaps = () => {
+    if (requested) return;
+    requested = true;
+    const googleScript = document.createElement("script");
+    googleScript.async = true;
+    googleScript.src = "https://maps.googleapis.com/maps/api/js?key=" +
+      encodeURIComponent(mapsKey) + "&v=weekly&loading=async&callback=initPrivateHirePlaces";
+    googleScript.onerror = () => console.warn("Google Maps could not be loaded");
+    document.head.appendChild(googleScript);
+  
+  };
+  ["pickup","drop"].forEach(id => {
+    const input = document.getElementById(id);
+    if (input) {
+      input.addEventListener("focus", loadMaps, {once:true});
+    }
+  });
+})();
