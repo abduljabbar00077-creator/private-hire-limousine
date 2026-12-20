@@ -108,9 +108,10 @@ function infer(){
  const from=value("pickup"),to=value("drop"),a=region(from),b=region(to);
  const dxb=/\b(DXB|Dubai International Airport|Dubai Intl Airport)\b/i.test(from);
  let route="custom";
- if(isAirport(from)&&isAirport(to))route="connection";
- else if(dxb&&b==="auh")route="dxb";
+ // Match published intercity fares before the general airport category.
+ if(dxb&&b==="auh")route="dxb";
  else if(a==="auh"&&b==="dub")route="ad";
+ else if(isAirport(from)&&isAirport(to))route="connection";
  else if(isAirport(from))route="arrival";
  else if(isAirport(to))route="departure";
  else if(a==="dub"&&b==="auh")route="reverse";
