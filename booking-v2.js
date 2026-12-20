@@ -160,6 +160,7 @@ function basePrice(car){
  if(returning()||qty.pax>=7)return null;
  if(mode==="day"&&value("package")!=="custom")return car?car[4]:800;
  if(mode==="hour"&&value("qCity")==="Dubai"&&Number(value("hours"))===2)return car?.[3];
+ if(mode==="transfer"&&value("qRoute")==="reverse")return car?car[2]+40:null;
  if(mode==="transfer"&&["ad","dxb"].includes(value("qRoute")))return car?.[2];
 }
 function estimate(car){

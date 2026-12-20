@@ -116,3 +116,5 @@
 .phl-home .liwa-feature-image img{height:160px;min-height:0}
 }
 @media(max-width:370px){.included div{display:block}.included svg{display:block}.included span{display:block}.fleet-tools [data-filter]{padding:6px 10px}.trip-strip a{font-size:13px}}
+
+@media(min-width:941px){.journeys .route-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
