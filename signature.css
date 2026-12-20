@@ -1,0 +1,118 @@
+.phl-home{color:#101f35;background:#f8f6f1;font:400 16px/1.55 "DM Sans",Arial,sans-serif}
+.phl-home section,.phl-home .outings{padding-block:clamp(36px,4vw,64px)}
+.phl-home h2,.phl-home .two-cities h3{font:400 clamp(33px,3.5vw,50px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:0 0 22px}
+.phl-home .overline,#fleet .fleet-card small{font:700 12px/1.4 "DM Sans",sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#805b25;margin:0 0 10px}
+.phl-home .signature{isolation:isolate;position:relative;background:#081426;display:flex;align-items:center;min-height:clamp(480px,43vw,670px);padding:48px 0}
+.signature .wrap{width:100%}
+.signature img.car{position:absolute;inset:0 0 0 auto;width:84%;height:100%;max-width:none;border:0;border-radius:0;object-fit:cover;object-position:50% 62%;z-index:-2;box-shadow:none;margin:0}
+.signature:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#081426 16%,#081426da 32%,#08142635 68%,#08142614),linear-gradient(0deg,#08142696,transparent 45%);z-index:-1}
+.signature small{position:absolute;right:16px;bottom:10px;color:#fff;font-size:11px;text-shadow:0 1px 3px black}
+.signature .overline,.signature h1 em{color:#ebce98}
+.signature .overline{display:flex;align-items:center;gap:12px;letter-spacing:.21em}
+.signature .overline:before{content:"";width:38px;height:1px;background:#ebce98}
+.signature h1{font:400 clamp(58px,6vw,92px)/1 Georgia,serif;letter-spacing:-.045em;margin:22px 0}
+.signature .intro{color:white;font-size:18px;max-width:395px;margin:0 0 25px;text-wrap:pretty}
+.signature .hero-actions{max-width:400px;margin:0}
+.signature .hero-action:last-child{background:#081426a6;color:white}
+.trip-strip,.quote-panel{background:#081426;color:white}
+.trip-strip .wrap{display:flex;align-items:center;gap:10px;padding-block:18px}
+.trip-strip strong{font:26px Georgia,serif;margin-right:auto}
+.trip-strip a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:18%;padding:12px 18px;border-radius:8px;border:1px solid #526075;color:white;text-decoration:none}
+.trip-strip a:after,.route-list a:after{content:"";display:block;width:8px;height:8px;transform:rotate(45deg);border-top:1.5px solid;border-right:1.5px solid;margin-right:3px;color:#dfbd83}
+.trip-strip a:hover{border-color:#dfbd83}
+.phl-home .quote-panel{border:0;padding:0;margin:0}
+.quote-panel summary{max-width:710px;margin:auto;color:#efd49e;padding:12px 20px}
+.quote-panel.ready:not([open]) summary{display:none}
+.quote-panel .hero{background:#081426;padding:0 12px 28px}
+.quote-panel #book{max-width:710px;margin:auto;scroll-margin-top:10px}
+.included,.route-list,.two-cities,#svcCards{display:grid;gap:18px}
+.included{grid-template-columns:repeat(4,1fr);padding-block:30px}
+.included div{display:grid;grid-template-columns:auto 1fr;gap:0 12px;align-items:center}
+.included svg{grid-row:span 2;color:#916d36}
+.included span{font-size:14px;color:#47536a}
+.journeys,.outings .two-cities section,#services,.phl-home #faq{background:white}
+.route-list,#svcCards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.route-list a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px;padding:18px;border:1px solid #ded8cb;border-radius:10px;color:#081426;text-decoration:none}
+.route-list a:after{grid-column:2;grid-row:1/3;color:#896727;font-size:22px}
+.route-list span{color:#745324;font-size:15px}
+.route-list a:hover{background:#faf7f0}
+.fleet-tools:not([hidden]),.fleet-tools div,.extra-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fleet-tools{justify-content:space-between}
+.fleet-tools button{background:transparent;border:1px solid #b7b2a8;border-radius:30px;padding:8px 17px;min-height:44px;color:#12213a;font:600 15px "DM Sans",sans-serif;cursor:pointer}
+.fleet-tools [aria-pressed=true]{background:#081426;color:white;border-color:#081426}
+.fleet-tools [data-shift]{width:44px;font-size:20px;padding:0}
+.fleet-tools button:disabled{opacity:.45;cursor:default}
+.vehicle-rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-color:#ab8445 #e7e2db;scrollbar-width:thin;padding:18px 0}
+#fleet .vehicle-rail .fleet-card{flex:0 0 calc((100% - 32px)/3);scroll-snap-align:start;box-shadow:none;background:white;min-width:0}
+#fleet .vehicle-rail [hidden]{display:none}
+#fleet .fleet-card small{font-size:11px;margin:0}
+#fleet .fleet-card .model-name{margin:0;font-size:21px;letter-spacing:-.025em}
+#fleet .fleet-card .vehicle-study{max-height:190px;padding:12px 12px 0}
+#fleet .fleet-card-body .route-rate{order:0;font-size:15px}
+#fleet .fleet-card-body .fleet-quote{width:100%;justify-content:center}
+#fleet .fleet-note{max-width:90ch;font-size:14px;margin:12px 0 0}
+#svcCards details{background:#f8f6f1;border:none;border-radius:12px;overflow:hidden;align-self:start;margin:0;padding:0}
+#svcCards summary{display:flex;position:relative;align-items:end;justify-content:space-between;isolation:isolate;padding:20px;aspect-ratio:1.75;background:#081426;color:white;font:400 26px/1.1 Georgia,serif;list-style:none}
+#svcCards summary::-webkit-details-marker{display:none}
+#svcCards summary img,#svcCards summary:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+#svcCards summary:before{content:"";background:linear-gradient(0deg,#051020fa,transparent 85%);z-index:-1}
+#svcCards summary:after{content:"+";font:24px Arial;color:#ffdfa9}
+#svcCards [open] summary:after{content:"−"}
+#svcCards details div{padding:18px}
+#svcCards details a,.extra-links a{color:#71501d;text-decoration:underline;text-underline-offset:4px}
+.extra-links{gap:8px 24px;margin-top:18px}
+.extra-links a{display:inline-flex;align-items:center;min-height:40px}
+.two-cities{grid-template-columns:repeat(2,minmax(0,1fr))}
+.outings .two-cities section{border-radius:12px;overflow:hidden;padding:0}
+.two-cities .tourimg{display:block;aspect-ratio:2;object-fit:cover;width:100%;height:auto;margin:0;border-radius:0}
+.two-cities section>div{padding:18px}
+.two-cities h3{display:inline;font-size:28px!important}
+.two-cities strong{float:right;font-size:18px}
+.two-cities .extra-links{margin:4px 0 0}
+.phl-home #reviews{background:#081426;color:white}
+#reviews .overline,#reviews a{color:#eccf98}
+.phl-home .faq summary{color:#14213a;font-weight:600}
+.phl-home :is(#why,#about){background:white}
+.phl-home .seo-navigation-links h2{font:34px Georgia,serif}
+.phl-home .seo-navigation-links li{margin:0}
+.phl-home .cta-end a{overflow-wrap:anywhere}
+@media(max-width:940px){
+.included{grid-template-columns:1fr 1fr}
+#fleet .vehicle-rail .fleet-card{flex-basis:45%}
+#svcCards{grid-template-columns:1fr 1fr}
+.route-list{grid-template-columns:1fr;gap:8px}
+.route-list a{padding:12px 15px}
+}
+@media(max-width:700px){
+.phl-home .signature{padding:34px 0 0;align-items:start;min-height:0}
+.signature .wrap{padding-bottom:51vw}
+.signature img.car{inset:auto 0 0;width:100%;height:62vw;object-position:50% 60%}
+.signature:before{background:linear-gradient(0deg,#08142655,transparent 20vw,transparent 38vw,#081426 62vw)}
+.signature h1{font-size:clamp(44px,12vw,62px);margin:14px 0}
+.signature .intro{font-size:16px;max-width:380px;margin-bottom:18px}
+.signature .hero-actions{margin:0}
+.signature .hero-action{font-size:14px}
+.signature .overline{font-size:11px}
+.trip-strip strong{display:none}
+.trip-strip a{flex:1;min-width:0;padding:10px;font-size:14px;gap:2px}
+.trip-strip .wrap{gap:6px;padding-block:12px}
+.included{gap:20px 8px;padding-block:24px}
+.included div{gap:0 6px;font-size:14px}
+.included span{font-size:12px}
+.included svg{width:21px}
+#fleet .vehicle-rail .fleet-card{flex-basis:87%}
+.fleet-tools div{gap:5px}
+.fleet-tools [data-filter]{font-size:14px;padding:6px 13px}
+.fleet-tools div:last-child{display:none}
+#svcCards{gap:10px}
+#svcCards summary{aspect-ratio:1.2;font-size:20px;padding:12px;gap:4px}
+#svcCards details[open]{grid-column:1/-1}
+#svcCards details[open] summary{aspect-ratio:2.5}
+.extra-links{gap:4px 12px;font-size:14px}
+.two-cities{grid-template-columns:1fr}
+.phl-home .two-cities h3{font-size:24px!important}
+.phl-home #featured-liwa{padding-block:22px}
+.phl-home .liwa-feature-content{padding:17px}
+.phl-home .liwa-feature-image img{height:160px;min-height:0}
+}
+@media(max-width:370px){.included div{display:block}.included svg{display:block}.included span{display:block}.fleet-tools [data-filter]{padding:6px 10px}.trip-strip a{font-size:13px}}

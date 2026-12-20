@@ -121,7 +121,7 @@
     if(document.getElementById("phl-mobile-contact-bar")) return;
     const bar=document.createElement("div");
     bar.id="phl-mobile-contact-bar";
-    bar.innerHTML='<a class="phl-mobile-wa" href="https://wa.me/971508361599?text=Hello%20Private%20Hire%20Limousine%2C%20I%20would%20like%20a%20chauffeur%20quotation." target="_blank" rel="noopener noreferrer">WhatsApp for a Quote</a><a class="phl-mobile-call" href="tel:+971508361599">Call Now</a>';
+    bar.innerHTML='<a class="phl-mobile-wa" href="https://wa.me/971508361599?text=Hello%20Private%20Hire%20Limousine%2C%20I%20would%20like%20a%20chauffeur%20quotation." target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="phl-mobile-call" href="tel:+971508361599">Call Now</a>';
     document.body.appendChild(bar);
   }
 
@@ -180,7 +180,7 @@
     document.head.appendChild(style);
     const box=document.createElement("section");
     box.className="phl-analytics-box";box.setAttribute("aria-label","Analytics preferences");box.hidden=true;
-    box.innerHTML='<strong>Optional website analytics</strong><p>Allow Google Analytics to help us understand website visits and enquiry clicks. This is optional; your chauffeur enquiry works either way. <a href="/privacy-policy/">Privacy policy</a>.</p><div class="phl-analytics-actions"><button type="button" data-analytics-choice="accepted">Accept analytics</button><button type="button" data-analytics-choice="declined">Decline analytics</button></div>';
+    box.innerHTML='<p>Allow optional Google Analytics to measure visits and enquiry clicks? <a href="/privacy-policy/">Privacy policy</a>.</p><div class="phl-analytics-actions"><button type="button" data-analytics-choice="accepted">Accept</button><button type="button" data-analytics-choice="declined">Decline</button></div>';
     document.body.appendChild(box);
     box.querySelectorAll("[data-analytics-choice]").forEach(button=>button.addEventListener("click",()=>{
       const choice=button.dataset.analyticsChoice;

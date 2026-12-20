@@ -37,3 +37,10 @@
 @media(max-width:390px){#quoteForm .qPair{gap:5px}#quoteForm .qPair input{padding:6px 3px}#quoteForm .qTabs{gap:4px}#quoteForm .qTabs button{font-size:.78rem}}
 @media(max-width:355px){#quoteForm .qPair{grid-template-columns:1fr}}
 @media(min-width:960px){.hero>.wrap.grid:has(#quoteForm){align-items:start}}
+#quoteForm select{height:50px;line-height:normal;padding:0 9px;font:400 16px/normal "DM Sans",Arial,sans-serif}
+#quoteForm input:not([type=checkbox]){height:50px;line-height:normal}
+#quoteForm .qCheck{align-items:center;min-height:44px}
+#quoteForm #qCars button[aria-pressed=true]{background:#fff4da;border-color:#c9a96e;box-shadow:0 0 0 2px #ffe0a5}
+#quoteForm #qCars button[aria-pressed=true] span:before{content:"✓ ";color:#74501b}
+#quoteForm #qFare:not(:empty){padding:12px 14px;background:#1c3553;border-left:3px solid #dfbf85;border-radius:6px;font-size:17px}
+@media(prefers-reduced-motion:no-preference){#quoteForm [data-step]:not([hidden]){animation:phl-step .18s ease-out}@keyframes phl-step{from{opacity:.4;transform:translateY(4px)}}}

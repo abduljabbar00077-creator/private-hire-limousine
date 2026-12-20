@@ -150,7 +150,7 @@ for(const link of document.querySelectorAll("a[data-fare]")){
  });
 }
 for(const link of document.querySelectorAll(".fleet-quote,.day-rate")){
- const model=link.closest(".fleet-card")?.querySelector("h4")?.textContent.trim();
+ const model=link.closest(".fleet-card")?.querySelector(".model-name,h4")?.textContent.trim();
  if(!models.some(c=>c[0]===model))continue;
  link.href="#book";link.removeAttribute("target");
  link.addEventListener("click",()=>link.matches(".day-rate")?preset("day","day",model):preset(mode,null,model,service));
