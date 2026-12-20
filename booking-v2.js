@@ -9,10 +9,10 @@ const label=id=>$(id).selectedOptions[0].textContent;
 const path=location.pathname;
 const models=[
  // vehicle, image, intercity/DXB, two hours Dubai, 10h/400km
- ["Lexus ES300","lexus-es300",310,240,800],
- ["BYD Han","byd-han",330,null,850],
- ["Toyota Highlander","toyota-highlander",330,255,850],
- ["EXEED RX","exeed-rx",330,null,850],
+ ["Lexus ES300","lexus-es300",350,240,800],
+ ["BYD Han","byd-han",350,null,850],
+ ["Toyota Highlander","toyota-highlander",350,255,850],
+ ["EXEED RX","exeed-rx",350,null,850],
  ["EXEED VX","exeed-vx",380,null,950],
  ["GMC Yukon XL","gmc-yukon",605,null,1500],
  ["BMW 5 Series","bmw-5-series",440,375,1250],
