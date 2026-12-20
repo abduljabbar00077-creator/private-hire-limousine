@@ -18,7 +18,7 @@ const models=[
  ["GMC Yukon XL","gmc-yukon",...groupRates],
  ["BMW 5 Series","bmw-5-series",440,375,1250],
  ["BMW 7 Series","bmw-7-series",860,720,2400],
- ["Mercedes-Benz S500","mercedes-s500",860,720,2400],
+ ["Mercedes-Benz S500","mercedes-s500",1075,720,3000],
  ["Mercedes-Benz Van","mercedes-van",...groupRates]
 ];
 let mode="transfer",step=0,chosen=null,sending=false,service="";
