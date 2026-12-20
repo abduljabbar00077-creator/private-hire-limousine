@@ -29,7 +29,8 @@
      const type=button.dataset.filter;
      for(const item of tools.querySelectorAll("[data-filter]"))item.setAttribute("aria-pressed",String(item===button));
      for(const car of cars)car.hidden=type!=="All cars"&&!car.dataset.kind.split(" ").includes(type);
-     document.querySelector("#fleet-count").textContent=cars.filter(c=>!c.hidden).length+" vehicles";
+     const count=cars.filter(c=>!c.hidden).length;
+     document.querySelector("#fleet-count").textContent=count+" vehicle"+(count===1?"":"s");
      rail.scrollLeft=0; arrows();
    }else{
      const card=rail.querySelector("article:not([hidden])");

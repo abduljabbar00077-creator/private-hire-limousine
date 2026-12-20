@@ -71,7 +71,7 @@ body.phl-quoting .phl-analytics-box:not([hidden]){position:static;margin:18px au
 #quoteForm .qExtras summary:after{content:"+";font:22px Arial}
 #quoteForm .qExtras[open] summary:after{content:"−"}
 #quoteForm .qExtras[open]{padding-bottom:13px}
-#quoteForm .qFilters{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0}
+#quoteForm .qFilters{display:grid;grid-template-columns:1fr 1.35fr 1fr 1fr 1fr;margin:14px 0}
 #quoteForm #qCars{gap:12px}
 #quoteForm #qCars button{position:relative;padding:6px 4px 12px;gap:4px;font-size:15px;border-radius:12px;scroll-margin-block:95px}
 #quoteForm #qCars img{width:100%;max-width:235px;aspect-ratio:1.5;object-fit:contain}

@@ -7,6 +7,7 @@ const track=event=>window.phlTrackEnquiry?.(event);
 const value=id=>$(id).value.trim();
 const label=id=>$(id).selectedOptions[0].textContent;
 const path=location.pathname;
+const groupRates=[605,null,1500]; // Yukon XL and Mercedes-Benz Van
 const models=[
  // vehicle, image, intercity/DXB, two hours Dubai, 10h/400km
  ["Lexus ES300","lexus-es300",350,240,800],
@@ -14,10 +15,11 @@ const models=[
  ["Toyota Highlander","toyota-highlander",350,255,850],
  ["EXEED RX","exeed-rx",350,null,850],
  ["EXEED VX","exeed-vx",380,null,950],
- ["GMC Yukon XL","gmc-yukon",605,null,1500],
+ ["GMC Yukon XL","gmc-yukon",...groupRates],
  ["BMW 5 Series","bmw-5-series",440,375,1250],
  ["BMW 7 Series","bmw-7-series",860,720,2400],
- ["Mercedes-Benz S500","mercedes-s500",860,720,2400]
+ ["Mercedes-Benz S500","mercedes-s500",860,720,2400],
+ ["Mercedes-Benz Van","mercedes-van",...groupRates]
 ];
 let mode="transfer",step=0,chosen=null,sending=false,service="";
 const follow=!!document.querySelector('meta[name="phl-lead-enabled"][content="true"]');
@@ -47,6 +49,7 @@ filterBar.className="qFilters";filterBar.setAttribute("role","group");filterBar.
 $("qCars").before(filterBar);
 function category(car){
  if(!car)return "All";
+ if(car[1]==="mercedes-van")return "Van";
  if(["bmw-7-series","mercedes-s500"].includes(car[1]))return "VIP";
  return ["toyota-highlander","exeed-rx","exeed-vx","gmc-yukon"].includes(car[1])?"SUV":"Sedan";
 }
@@ -54,7 +57,7 @@ function filterCars(type){
  for(const button of filterBar.children)button.setAttribute("aria-pressed",String(type===button.textContent));
  for(const b of $("qCars").children)b.hidden=type!=="All"&&b.dataset.type!==type&&!(type==="Sedan"&&b.dataset.type==="VIP");
 }
-for(const type of ["All","Sedan","SUV","VIP"]){
+for(const type of ["All","Sedan","SUV","Van","VIP"]){
  const button=document.createElement("button");button.type="button";button.textContent=type;
  button.addEventListener("click",()=>filterCars(type));filterBar.append(button);
 }
