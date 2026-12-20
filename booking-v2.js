@@ -9,7 +9,7 @@ const label=id=>$(id).selectedOptions[0].textContent;
 const path=location.pathname;
 const groupRates=[605,null,1500]; // Yukon XL and Mercedes-Benz Van
 const models=[
- // vehicle, image, intercity/DXB, two hours Dubai, 10h/400km
+ // vehicle, image, Abu Dhabi to Dubai, two hours Dubai, 10h/400km
  ["Lexus ES300","lexus-es300",350,240,800],
  ["BYD Han","byd-han",350,null,850],
  ["Toyota Highlander","toyota-highlander",350,255,850],
@@ -109,7 +109,7 @@ function region(s){
 }
 function infer(){
  const from=value("pickup"),to=value("drop"),a=region(from),b=region(to);
- const dxb=/\b(DXB|Dubai International Airport|Dubai Intl Airport)\b/i.test(from);
+ const dxb=/\b(DXB|Dubai (?:International |Intl )?Airport)\b/i.test(from);
  let route="custom";
  // Match published intercity fares before the general airport category.
  if(dxb&&b==="auh")route="dxb";
@@ -163,8 +163,13 @@ function basePrice(car){
  if(returning()||qty.pax>=7)return null;
  if(mode==="day"&&value("package")!=="custom")return car?car[4]:800;
  if(mode==="hour"&&value("qCity")==="Dubai"&&Number(value("hours"))===2)return car?.[3];
- if(mode==="transfer"&&value("qRoute")==="reverse")return car?car[2]+40:null;
- if(mode==="transfer"&&["ad","dxb"].includes(value("qRoute")))return car?.[2];
+ if(mode==="transfer"&&car){
+  const route=value("qRoute");
+  if(route==="ad")return car[2];
+  const dubaiCity=car[2]+40;
+  if(route==="reverse")return dubaiCity;
+  if(route==="dxb")return dubaiCity+20;
+ }
 }
 function estimate(car){
  const n=basePrice(car);
