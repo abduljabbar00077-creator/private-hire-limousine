@@ -138,7 +138,7 @@
   function installEnquiryEventHooks() {
     const id=document.querySelector('meta[name="phl-ga4-id"]')?.content || "";
     const configured=/^G-[A-Z0-9]+$/.test(id);
-    const allowed=new Set(["whatsapp_click","phone_click","quote_form_submit"]);
+    const allowed=new Set(["whatsapp_click","phone_click","quote_form_submit","quote_started","lead_email_success","lead_email_unconfirmed","whatsapp_handoff"]);
     const preferenceKey="phl-analytics-consent-v1";
     let enabled=false,started=false;
     const cleanLocation=new URL(location.origin+location.pathname);
