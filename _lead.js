@@ -20,10 +20,11 @@ export async function handleLead(request,env) {
     if(!data||data.consent!==true||data.website)return json({ok:false},400);
     const field=(key,max)=>typeof data[key]==="string"?data[key].trim().slice(0,max):"";
     const contact=field("contact",120),pickup=field("Pickup",300),drop=field("Destination",300),date=field("Date",10),time=field("Time",5),pax=field("Passengers",3);
-    if(!/^(?:\+?[0-9][0-9 ()-]{5,24}|[^\s@]+@[^\s@]+\.[^\s@]+)$/.test(contact)||!pickup||!drop||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)||!/^([1-7]\+?|[89]|\d{2})$/.test(pax))return json({ok:false},400);
-    const trip=Date.parse(date+"T"+time+":00+04:00");if(!Number.isFinite(trip)||trip<Date.now()-60000)return json({ok:false},400);
-    const details=["New website quotation request (not a confirmed booking).","Contact: "+contact,"Pickup: "+pickup,"Destination: "+drop,"Date/time (UAE): "+date+" "+time,"Passengers: "+pax];
-    for(const key of ["Service type","Duration","Tour package","Transfer type","Vehicle preference","Flight number","Luggage","Itinerary","Journey notes","Return pickup","Child seat","Estimated fare"]) {const value=field(key,800);if(value)details.push(key+": "+value);}
+    const urgent=data["Pickup timing"]==="Urgent · subject to availability";
+    if(!/^(?:\+?[0-9][0-9 ()-]{5,24}|[^\s@]+@[^\s@]+\.[^\s@]+)$/.test(contact)||!pickup||!drop||!urgent&&(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))||!/^([1-7]\+?|[89]|\d{2})$/.test(pax))return json({ok:false},400);
+    const trip=Date.parse(date+"T"+time+":00+04:00");if(!urgent&&(!Number.isFinite(trip)||trip<Date.now()+3590000))return json({ok:false},400);
+    const details=["New website quotation request (not a confirmed booking).","Contact: "+contact,"Pickup: "+pickup,"Destination: "+drop,urgent?"Urgent pickup requested, subject to availability":"Date/time (UAE): "+date+" "+time,"Passengers: "+pax];
+    for(const key of ["Service type","Duration","Tour package","Transfer type","Vehicle preference","Flight number","Luggage","Itinerary","Journey notes","Return pickup","Airport meet & greet","Child seat","Base fare","Seat charges","Estimated fare"]) {const value=field(key,800);if(value)details.push(key+": "+value);}
     details.push("Source page: "+field("page",150),"The visitor expressly requested direct follow-up. Do not use for marketing.");
     await env.LEAD_EMAIL.send({from:env.LEAD_FROM,to:env.LEAD_TO,subject:"New Private Hire Limousine quote enquiry",text:details.join("\n")});
     return json({ok:true});

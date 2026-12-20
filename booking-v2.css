@@ -1,0 +1,164 @@
+#book,#quoteForm,#quoteForm *{box-sizing:border-box;min-width:0}
+#quoteForm [hidden]{display:none!important}
+#quoteForm{display:block;color:#f7f4ee;font-size:16px;line-height:1.45}
+#quoteForm .qSteps,#quoteForm .qTabs,#quoteForm .qPair,#quoteForm .qActions{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#quoteForm .qSteps{margin:16px 0;color:#bcc8da;font-size:.83rem}
+#quoteForm .qSteps span{border-top:3px solid #405674;padding:8px 0 0}
+#quoteForm .qSteps [aria-current]{border-color:#eccf95;color:#ffe1aa;font-weight:700}
+#quoteForm .qPair,#qCars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#quoteForm .qActions{grid-template-columns:1fr 2fr;margin-top:14px}
+#quoteForm :is(label,input,select,textarea,button){font-family:inherit;margin:0}
+#quoteForm label{display:block;font-size:.87rem;color:#e3eaf6;margin:12px 0 4px}
+#quoteForm :is(input,textarea,select){display:block;background:#0b1b36;color:#fff;border:1px solid #627694;border-radius:7px;padding:10px;font-size:16px;width:100%;max-width:100%;min-height:46px;color-scheme:dark}
+#quoteForm :is(input,textarea)::placeholder{color:#bac6db}
+#quoteForm label.qCheck{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 0}
+#quoteForm .qCheck input{width:20px;min-height:20px;height:20px;flex:none;accent-color:#edd49d}
+#quoteForm button:not(.place-suggestion){min-height:46px;background:#102441;color:white;border:1px solid #617691;border-radius:8px;padding:9px 5px;cursor:pointer;line-height:1.3;font-size:.88rem;font-weight:600;width:100%;white-space:normal}
+#quoteForm button.qMain,#quoteForm .qTabs [aria-pressed=true]{background:#eed29a;color:#10223c;border-color:#eed29a}
+#quoteForm [data-step="0"] .qMain{margin-top:18px}
+#quoteForm :focus-visible{outline:3px solid #e6bd74;outline-offset:3px}
+#quoteForm button:disabled{opacity:.65;cursor:wait}
+#quoteForm .qHelp,#book .qPolicy,#quoteStatus{font-size:.84rem;line-height:1.55;color:#d3dced;margin:12px 0;overflow-wrap:anywhere}
+#book .qPolicy{border-top:1px solid #51637e;padding-top:14px;margin-bottom:0}
+#book :is(.qPolicy,#qContact,#quoteStatus) a{color:#ffe1a9;text-decoration:underline}
+#quoteForm #qCars button{display:flex;flex-direction:column;align-items:center;justify-content:center;background:white;color:#122642;border:3px solid transparent;gap:5px;padding:7px;overflow-wrap:anywhere}
+#quoteForm #qCars [aria-pressed=true]{border-color:#ecc274;background:#fff5db;box-shadow:0 0 0 2px #ecc274}
+#qCars img{display:block;width:100%;height:auto;max-width:174px;border-radius:5px}
+#qCars small{font-size:.78rem;color:#5e492a}
+#qCars button:first-child{grid-column:1/-1}
+#qReview{margin:0}
+#qReview div{display:grid;grid-template-columns:36% 1fr;gap:10px;border-bottom:1px solid #405674;padding:10px 0;font-size:.88rem;overflow-wrap:anywhere}
+#qReview dt{color:#c7d4e7}#qReview dd{margin:0}
+#quoteForm #qFare{margin:15px 0 0;color:#ffe1aa;font-weight:600;overflow-wrap:anywhere}
+#quoteForm #qFare:empty,#quoteForm #quoteStatus:empty{display:none}
+#quoteForm .place-field{position:relative}
+#quoteForm .place-suggestions{z-index:1100}
+#quoteForm input::-webkit-date-and-time-value{text-align:left;min-height:1.25em}
+@media(max-width:390px){#quoteForm .qPair{gap:5px}#quoteForm .qPair input{padding:6px 3px}#quoteForm .qTabs{gap:4px}#quoteForm .qTabs button{font-size:.78rem}}
+@media(max-width:355px){#quoteForm .qPair{grid-template-columns:1fr}}
+@media(min-width:960px){.hero>.wrap.grid:has(#quoteForm){align-items:start}}
+#quoteForm select{height:50px;line-height:normal;padding:0 9px;font:400 16px/normal "DM Sans",Arial,sans-serif}
+#quoteForm input:not([type=checkbox]){height:50px;line-height:normal}
+#quoteForm .qCheck{align-items:center;min-height:44px}
+#quoteForm #qCars button[aria-pressed=true]{background:#fff4da;border-color:#c9a96e;box-shadow:0 0 0 2px #ffe0a5}
+#quoteForm #qCars button[aria-pressed=true] span:before{content:"✓ ";color:#74501b}
+#quoteForm #qFare:not(:empty){padding:12px 14px;background:#1c3553;border-left:3px solid #dfbf85;border-radius:6px;font-size:17px}
+@media(prefers-reduced-motion:no-preference){#quoteForm [data-step]:not([hidden]){animation:phl-step .18s ease-out}@keyframes phl-step{from{opacity:.4;transform:translateY(4px)}}}
+/* Shared journey form */
+body.phl-quoting :is(#phl-mobile-contact-bar,#waFloat,.floating-wa){display:none!important}
+body.phl-quoting .phl-analytics-box:not([hidden]){position:static;margin:18px auto;max-width:min(94%,430px)}
+#book:has(.qExtras){background:#081729;border:1px solid #344960;border-radius:18px;color:#f7f5f0}
+#book:has(.qExtras)>h2{font:400 clamp(28px,3vw,36px)/1.15 Georgia,serif;margin:0 0 8px;color:#fff}
+#quoteForm{font-family:"DM Sans",Arial,sans-serif;--champagne:#eed199;--panel:#081729}
+#quoteForm .qSteps{position:relative;margin:20px 0;gap:0;isolation:isolate}
+#quoteForm .qSteps:before{content:"";background:#b89a64;position:absolute;top:15px;left:16.67%;right:16.67%;height:1px;z-index:-1}
+#quoteForm .qSteps span{display:grid;justify-items:center;gap:5px;border:none;padding:0;font-size:14px;line-height:1.35}
+#quoteForm .qSteps span:before{content:attr(data-number);display:grid;place-items:center;border:1px solid #b89a64;background:#081729;color:#f0d9b4;width:30px;height:30px;border-radius:50%;font-weight:600;box-shadow:0 0 0 5px #081729}
+#quoteForm .qSteps [aria-current]:before{background:var(--champagne);color:#081729}
+#quoteForm .qSteps .qDone:before{content:"✓";color:#ffe2a8;background:#213750}
+#quoteForm .qSteps span:focus{outline:none}
+#quoteForm .qIcon{width:17px;height:17px;vertical-align:-3px;stroke:#e3c58e;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-right:6px}
+#quoteForm label{font-size:15px;line-height:1.4;margin:13px 0 5px}
+#quoteForm :is(input:not([type=checkbox]),select,textarea){background:#142a42;color:#fff;border-color:#48617a;border-radius:9px;scroll-margin-block:100px}
+#quoteForm :is(input,select,textarea):focus{outline:2px solid var(--champagne);outline-offset:1px}
+#quoteForm .qCheck{margin:8px 0 0}
+#quoteForm .qTabs,#quoteForm .qFilters{background:#142a42;border-radius:11px;padding:4px;gap:3px}
+#quoteForm :is(.qTabs,.qFilters) button{border:0;background:none;font-size:15px;padding:7px 2px;min-height:44px}
+#quoteForm :is(.qTabs,.qFilters) [aria-pressed=true]{background:var(--champagne);color:#081729}
+#quoteForm .qExtras{margin-top:14px;background:none;border:1px solid #435970;border-radius:10px;padding:0 12px}
+#quoteForm .qExtras summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;color:#f2d399;font:600 15px/1.4 "DM Sans",Arial,sans-serif;min-height:48px;padding:0;list-style:none}
+#quoteForm .qExtras summary::-webkit-details-marker{display:none}
+#quoteForm .qExtras summary:after{content:"+";font:22px Arial}
+#quoteForm .qExtras[open] summary:after{content:"−"}
+#quoteForm .qExtras[open]{padding-bottom:13px}
+#quoteForm .qFilters{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0}
+#quoteForm #qCars{gap:12px}
+#quoteForm #qCars button{position:relative;padding:6px 4px 12px;gap:4px;font-size:15px;border-radius:12px;scroll-margin-block:95px}
+#quoteForm #qCars img{width:100%;max-width:235px;aspect-ratio:1.5;object-fit:contain}
+#quoteForm #qCars small{font:600 14px/1.3 "DM Sans",Arial,sans-serif;color:#76521d}
+#quoteForm #qCars button:first-child{flex-direction:row;gap:10px;flex-wrap:wrap;padding:10px}
+#quoteForm #qCars button[aria-pressed=true] span:before{content:none}
+#quoteForm #qCars button[aria-pressed=true]:after{content:"✓";position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:50%;background:#082039;color:#f4d497;display:grid;place-items:center;font:700 15px Arial}
+#quoteForm #qCars button:first-child[aria-pressed=true]{padding-right:32px}
+#quoteForm .qSummary{background:#112840;border:1px solid #465e79;border-radius:14px;padding:16px;overflow-wrap:anywhere}
+#quoteForm .qVehicle{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #455973}
+#quoteForm .qVehicle img{border-radius:8px;width:32%;background:#fff;height:auto}
+#quoteForm .qVehicle small{color:#c1cede;font-size:14px}
+#quoteForm .qVehicle strong{display:block;color:#fff;font-size:20px;line-height:1.2}
+#quoteForm #qReview div{font-size:15px;grid-template-columns:minmax(0,42%) 1fr;line-height:1.4;padding:10px 0}
+#quoteForm #qReview dd{text-align:right;color:#fff}
+#quoteForm .qTotal{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;background:#efd29c;color:#081729;border-radius:9px;margin:14px 0;padding:12px;font-size:15px}
+#quoteForm .qTotal strong{font-size:22px;line-height:1.2}
+#quoteForm .qSummary ul{margin:0;list-style:none;padding:0;color:#e1e9f3;font-size:14px}
+#quoteForm .qSummary li{display:flex;gap:8px;margin:6px 0}
+#quoteForm .qSummary li:before{content:"✓";color:#efce91}
+#quoteForm .qHelp,#book .qPolicy{font-size:14px}
+#quoteForm .qFirstBar,#quoteForm .qActions{position:sticky;bottom:0;z-index:12;padding:12px 0 max(12px,env(safe-area-inset-bottom,0px));margin:4px 0 0;background:var(--panel);box-shadow:0 -6px 10px -5px #081729aa}
+#quoteForm .qFirstBar .qMain,#quoteForm .qActions button{margin:0;min-height:50px;font-size:16px}
+#quoteForm .qActions{grid-template-columns:1fr 2.45fr}
+#quoteForm .qActions .qMain,#quoteForm .qFirstBar .qMain{background:var(--champagne);color:#081729}
+#quoteForm #qFare:not(:empty){background:#18304a;color:#ffdc9c;font-size:17px}
+@media(max-width:400px){
+ #book:has(.qExtras){padding:15px}
+ #quoteForm .qSummary{padding:12px}
+ #quoteForm .qActions button,#quoteForm :is(.qTabs,.qFilters) button{font-size:14px}
+ #quoteForm #qCars button,#quoteForm #qReview div{font-size:14px}
+}
+@media(max-width:355px){#quoteForm #qCars{grid-template-columns:1fr}#quoteForm #qReview div{grid-template-columns:1fr;gap:2px}#quoteForm #qReview dd{text-align:left}}
+#quoteForm :is(.qFirstBar,.qActions) #qFare:not(:empty){grid-column:1/-1;background:transparent;border:none;margin:0;padding:0 0 3px;text-align:center;font-size:15px;line-height:1.3}
+#quoteForm .qFirstBar #qFare:not(:empty){margin-bottom:6px}
+#quoteForm :is(input,select,textarea,button,summary){scroll-margin-bottom:132px}
+@media(max-height:480px){#quoteForm .qFirstBar,#quoteForm .qActions{position:static}}
+.quote-panel.ready>summary{display:none}
+.phl-home .quote-panel .hero{padding-top:12px}
+#book:has(#schedule){background:#081729;color:white;border-radius:18px;padding:clamp(14px,2vw,24px)}
+#quoteForm .qSteps{grid-template-columns:repeat(5,1fr)}
+#quoteForm .qSteps:before{left:10%;right:10%}
+#quoteForm .qSteps span{font-size:clamp(11px,3vw,14px)}
+#quoteForm .qTabs{border-radius:28px}
+#quoteForm .qTabs button{border-radius:24px;font-size:14px}
+#quoteForm .qPlace{background:#fff;border-radius:15px;margin-top:12px;padding:10px 14px 8px 44px;position:relative;color:#10233c}
+#quoteForm .qPlace:focus-within{box-shadow:0 0 0 3px #efd097}
+#quoteForm .qPlace label{color:#536277;font-size:14px;margin:0}
+#quoteForm .qPlace svg{position:absolute;top:22px;left:13px;width:22px;height:22px;stroke:#89601f}
+#quoteForm .qPlace input:not([type=checkbox]){background:white;color:#081729;font:600 17px/1.4 "DM Sans",Arial,sans-serif;min-height:32px;height:32px;padding:0;margin:0;border:none;outline:0;box-shadow:none;color-scheme:light}
+#quoteForm .qPlace input::placeholder{color:#526175}
+#quoteForm .qPlace .place-suggestions{left:-39px;right:-8px;width:auto}
+#quoteForm #tripBrief{white-space:pre-line;overflow-wrap:anywhere;color:#ffdfa3;background:#142a42;border-radius:12px;text-align:center;padding:12px;margin:0 0 15px;font-weight:600;font-size:15px}
+#quoteForm #qTransfer{margin:0 0 12px;padding:0;border:0;background:none}
+#quoteForm #routeSummary{font:500 15px/1.4 "DM Sans",Arial,sans-serif;color:#f5d79c;cursor:pointer}
+#quoteForm #when{background:white;color:#0c213b;font-size:16px;border-radius:13px;padding:14px}
+#quoteForm #schedule{box-sizing:border-box;position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,500px);max-width:100%;max-height:92dvh;overflow:auto;border:1px solid #466079;border-radius:24px 24px 0 0;background:#0d2038;color:white;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));text-align:left}
+#schedule::backdrop{background:#020915ac}
+#quoteForm #schedule p{color:#dce8f8;font-size:15px}
+#quoteForm h3{font-size:21px;color:white;margin:14px 0 6px}
+#quoteForm #schedule .qPair{margin:12px 0 0;grid-template-columns:1fr 1fr}
+#quoteForm #urgent{color:#ffdfa3;border-color:#bc9858}
+#quoteForm .counterBox{border-radius:15px;background:white;padding:4px 12px;color:#081729;margin:10px 0}
+#quoteForm .counterBox>div{display:grid;grid-template-columns:1fr 44px 34px 44px;align-items:center;border-bottom:1px solid #dfe6ee;padding:9px 0;font-size:16px;font-weight:600}
+#quoteForm .counterBox>div:last-child{border-bottom:none}
+#quoteForm .counterBox button{color:#102644;background:#f1f5f9;border:1px solid #cad4df;font:22px Arial;border-radius:12px;padding:0}
+#quoteForm .counterBox button:disabled{opacity:.45;cursor:default}
+#quoteForm output{text-align:center}
+#quoteForm #qCars{grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}
+#quoteForm #qCars button:not(:first-child){display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;padding:10px 13px;gap:6px;font-size:17px}
+#quoteForm #qCars button img{grid-column:1/-1;justify-self:center;width:100%;max-width:270px;max-height:160px}
+#quoteForm #qCars small{font-size:16px;text-align:right}
+#quoteForm #qCars .qBenefit{grid-column:1/-1;text-align:left;font:500 14px "DM Sans",sans-serif;color:#45546b}
+#quoteForm #selectedCar{font-size:18px;font-weight:600}
+#quoteForm .qActions{margin-top:10px}
+#quoteForm .qActions:has(#qBack[hidden]){position:static;grid-template-columns:1fr}
+#quoteForm .qActions #qFare:not(:empty){background:#132942;padding:8px;border-radius:8px}
+#quoteForm .qTabs button{white-space:normal}
+@media(min-width:720px){#quoteForm #schedule{inset:0;margin:auto;border-radius:20px}}
+@media(max-width:360px){#quoteForm .qTabs button{font-size:12px}#quoteForm .counterBox>div{font-size:14px}#quoteForm .qPlace input:not([type=checkbox]){font-size:16px}}
+#quoteForm:has([data-step="4"]:not([hidden])) .qActions{position:static}
+#quoteForm #qCars button{scroll-margin-bottom:145px}
+#quoteForm .qPlace .place-suggestion{white-space:normal;text-align:left}
+@media(max-width:700px){
+ .phl-home .signature:has(+.quote-panel){padding-top:20px}
+ .phl-home .signature:has(+.quote-panel) .wrap{padding-bottom:42vw}
+ .phl-home .signature:has(+.quote-panel) h1{font-size:clamp(38px,10vw,54px);margin:10px 0}
+ .phl-home .signature:has(+.quote-panel) .intro{margin-bottom:12px}
+ .phl-home .quote-panel #book>h2{font-size:26px!important}
+}
