@@ -107,7 +107,7 @@ function region(s){
  const d=/\b(dubai|dxb|dwc|burj khalifa|palm jumeirah)\b|دبي/i.test(s);
  return a===d?"":a?"auh":"dub";
 }
-function infer(){
+function addressRoute(){
  const from=value("pickup"),to=value("drop"),a=region(from),b=region(to);
  const dxb=/\b(DXB|Dubai (?:International |Intl )?Airport)\b/i.test(from);
  let route="custom";
@@ -118,9 +118,24 @@ function infer(){
  else if(isAirport(from))route="arrival";
  else if(isAirport(to))route="departure";
  else if(a==="dub"&&b==="auh")route="reverse";
+ return route;
+}
+const pricedRoutes=new Set(["ad","reverse","dxb"]);
+function syncRoutes(){
+ const select=$("qRoute"),match=addressRoute();
+ for(const option of select.options){
+  option.disabled=pricedRoutes.has(option.value)&&option.value!==match;
+ }
+ if(pricedRoutes.has(select.value)&&select.value!==match)select.value=match;
+}
+function infer(){
+ const route=addressRoute();
  $("qRoute").value=route;
  $("qTransfer").open=route==="custom";
- if(mode==="hour"&&from)$("qCity").selectedIndex=a==="dub"?0:a==="auh"?1:2;
+ if(mode==="hour"&&value("pickup")){
+  const city=region(value("pickup"));
+  $("qCity").selectedIndex=city==="dub"?0:city==="auh"?1:2;
+ }
 }
 function counter(id,name,min,max){
  const box=document.createElement("div");
@@ -165,6 +180,8 @@ function basePrice(car){
  if(mode==="hour"&&value("qCity")==="Dubai"&&Number(value("hours"))===2)return car?.[3];
  if(mode==="transfer"&&car){
   const route=value("qRoute");
+  // A stale or manually changed selection cannot establish a published fare.
+  if(route!==addressRoute())return null;
   if(route==="ad")return car[2];
   const dubaiCity=car[2]+40;
   if(route==="reverse")return dubaiCity;
@@ -223,6 +240,7 @@ async function requestDrive(){
  }
 }
 function sync(){
+ if(mode==="transfer")syncRoutes();
  for(const b of all("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
  for(const a of document.querySelectorAll("[data-tour-car]")){
   if(mode==="day"&&a.dataset.tourCar===chosen?.[0]&&value("package")===(path.includes("abu-dhabi")?"auh":"dub"))a.setAttribute("aria-current","true");
