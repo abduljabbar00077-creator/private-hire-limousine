@@ -47,5 +47,21 @@
         "period": 60
       }
     }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "PHL_INBOX",
+        "class_name": "WebsiteEnquiries"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "phl-inbox-v1",
+      "new_sqlite_classes": [
+        "WebsiteEnquiries"
+      ]
+    }
   ]
 }

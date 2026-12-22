@@ -1,5 +1,7 @@
 import {header,footer,mobileBar} from "./_site-shell.js";
-import {leadsEnabled,handleLead} from "./_lead.js";
+import {leadsEnabled,handleLead,handleSync} from "./_lead.js";
+
+export {WebsiteEnquiries} from "./_lead.js";
 
 const security = h => {
   h.set("Strict-Transport-Security","max-age=86400");
@@ -12,6 +14,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if(url.pathname==="/api/lead")return handleLead(request,env);
+    if(url.pathname==="/api/lead-sync")return handleSync(request,env);
     const response = await env.ASSETS.fetch(request);
     const contentType = response.headers.get("content-type") || "";
     if (!contentType.includes("text/html") || request.method==="HEAD" || (response.status>=300&&response.status<400)) return response;

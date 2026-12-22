@@ -52,6 +52,12 @@ function luggageRequest(){
 }
 let mode="transfer",step=0,chosen=null,sending=false,service="";
 const follow=!!document.querySelector('meta[name="phl-lead-enabled"][content="true"]');
+if(follow&&$("qContact")&&!$("phlLeadName")){
+ const label=document.createElement("label"),input=document.createElement("input");
+ input.id=label.htmlFor="phlLeadName";input.maxLength=100;input.autocomplete="name";
+ label.textContent="Name (optional)";
+ $("qContact").prepend(label,input);
+}
 const submit=form.querySelector('[type=submit]'),status=$("quoteStatus");
 const returning=()=>mode==="transfer"&&$("round").checked;
 const money=n=>"AED "+n.toLocaleString("en-US");
@@ -526,7 +532,7 @@ form.addEventListener("submit",async e=>{
    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),7000);
    let sent=false;
    try{
-     const response=await fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,contact:value("phlLeadContact"),consent:true,website:value("website"),page:path}),signal:ctrl.signal});
+     const response=await fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,customerName:$("phlLeadName")?.value.trim()||"",contact:value("phlLeadContact"),consent:true,website:value("website"),page:path}),signal:ctrl.signal});
      sent=response.ok&&(await response.json()).ok===true;
    }catch{}finally{
      clearTimeout(timer);sending=false;submit.disabled=$("qBack").disabled=$("consent").disabled=$("phlLeadContact").disabled=false;
