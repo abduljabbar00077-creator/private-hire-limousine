@@ -165,3 +165,10 @@ body.phl-quoting .phl-analytics-box:not([hidden]){position:static;margin:18px au
 
 #quoteForm #driveEstimate:not([hidden]){display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px;background:#fdf6e8;color:#142a42;font:600 14px/1.5 system-ui,sans-serif;padding:9px 8px;margin:-7px 0 15px;border-radius:12px;text-align:center}
 #quoteForm #driveEstimate span{color:#454545;font:500 13px/1.5 Arial,sans-serif;white-space:nowrap}
+
+/* Use the same suitcase guide in the fleet and the vehicle picker. */
+#fleet .fleet-bags,#quoteForm #qCars .qBags{display:flex;align-items:center;gap:6px 8px;font:600 14px/1.4 "DM Sans",Arial,sans-serif;color:#163654}
+#fleet .fleet-bags svg,#quoteForm #qCars .qBags svg{margin:0;width:19px;height:19px;flex:none;fill:none;stroke:#805b25;stroke-width:1.7}
+#quoteForm #qCars .qBags{display:grid;grid-template-columns:19px 1fr}
+#quoteForm .qBags strong{grid-column:1/-1;background:#fff1d3;color:#714310;border-radius:6px;padding:5px 8px}
+#quoteForm #bagNote{color:#ffe0a5}

@@ -21,6 +21,35 @@ const models=[
  ["Mercedes-Benz S500","mercedes-s500",1075,720,3000],
  ["Mercedes-Benz Van","mercedes-van",...groupRates]
 ];
+// Suitcase estimates only. The operator supplied both VX configurations.
+// Check uncertain seat layouts and mixed loads without blocking quotes or changing fares.
+const largeBags={
+ "lexus-es300":2, "byd-han":2, "bmw-5-series":2, "bmw-7-series":2,
+ "mercedes-s500":2, "exeed-rx":2, "toyota-highlander":3, "gmc-yukon":5
+};
+function bagLabel(n,size){return n+" "+size+(n===1?" bag":" bags")}
+function bagCount(){
+ return [qty.bags&&bagLabel(qty.bags,"large"),qty.small&&bagLabel(qty.small,"small")].filter(Boolean).join(" + ")||"0 bags";
+}
+function luggage(car,party){
+ const id=car?.[1],pax=party?.pax||0,large=party?.bags||0,small=party?.small||0;
+ const total=large+small;
+ if(id==="exeed-vx"){
+   const folded="4 large bags with the third row folded",upright="2 small bags with the third row in use";
+   if(pax>=6)return {label:upright,check:large>0||small>2};
+   if(!pax||pax>=4)return {label:folded+" or "+upright,check:large>0||small>2};
+   return {label:folded,check:total>4};
+ }
+ if(id==="toyota-highlander"&&pax>=4)return {label:"Luggage depends on third-row seating",check:total>0};
+ const limit=largeBags[id];
+ if(!limit)return {label:"Extra luggage space · Confirm layout",check:total>0};
+ const label="About "+bagLabel(limit,"large")+(id==="toyota-highlander"?" with the third row folded":"");
+ return {label,check:total>limit};
+}
+function luggageRequest(){
+ const count=bagCount();
+ return chosen&&luggage(chosen,qty).check?count+" · Please check luggage space":count;
+}
 let mode="transfer",step=0,chosen=null,sending=false,service="";
 const follow=!!document.querySelector('meta[name="phl-lead-enabled"][content="true"]');
 const submit=form.querySelector('[type=submit]'),status=$("quoteStatus");
@@ -91,7 +120,7 @@ if("IntersectionObserver" in window){
  observer.observe(form);
 }
 const actions=form.querySelector(".qActions"),next=actions.querySelector("[data-next]");
-const qty={pax:1,bags:0,infant:0,child:0,booster:0};
+const qty={pax:1,bags:0,small:0,infant:0,child:0,booster:0};
 const seatLabels={infant:"Infant seat",child:"Child seat",booster:"Booster seat"};
 const fee=()=>35*(qty.infant+qty.child+qty.booster);
 let scheduled="",urgent=false;
@@ -152,7 +181,17 @@ function counter(id,name,min,max){
  }
  $(seatLabels[id]?"seats":"party").append(box);paint();
 }
-counter("pax","Passengers",1,99);counter("bags","Large bags",0,99);
+counter("pax","Passengers",1,99);counter("bags","Large bags",0,99);counter("small","Small bags",0,99);
+const bagHelp=document.createElement("p");
+bagHelp.className="qHelp";bagHelp.id="bagHelp";
+bagHelp.textContent="Large bags are about 70 × 45 × 28 cm including wheels. Count cabin-size bags as small. Mention strollers or oversized items under Extras.";
+$("party").after(bagHelp);
+for(const id of ["bags","small"])$(id).setAttribute("aria-describedby","bagHelp");
+const bagNote=document.createElement("p");
+bagNote.className="qHelp";bagNote.id="bagNote";bagNote.hidden=true;
+$("selectedCar").after(bagNote);
+const carHelp=form.querySelector('[data-step="2"] .qHelp');
+if(carHelp)carHelp.textContent="Large bag estimates assume 70 × 45 × 28 cm. We’ll confirm space before booking.";
 for(const [id,name] of Object.entries(seatLabels))counter(id,name,0,9);
 const dialog=$("schedule");
 $("when").onclick=()=>{
@@ -262,7 +301,7 @@ function sync(){
  const display=(chosen?.[0]||"Help me choose")+" · "+total+(fee()&&!basePrice(chosen)?" + "+money(fee())+" seats":"");
  if(fare.textContent!==display)fare.textContent=display;
  $("tripBrief").hidden=step===0||step===4;
- $("tripBrief").textContent=[value("pickup")+(mode==="transfer"?" → "+value("drop"):""),step>=2?[urgent?"Urgent":scheduled?dateText(scheduled):"",qty.pax+" pax",qty.bags+(qty.bags===1?" bag":" bags")].join(" · "):""].filter(Boolean).join("\n");
+ $("tripBrief").textContent=[value("pickup")+(mode==="transfer"?" → "+value("drop"):""),step>=2?[urgent?"Urgent":scheduled?dateText(scheduled):"",qty.pax+" pax",bagCount()].join(" · "):""].filter(Boolean).join("\n");
  displayDrive();
 }
 function validate(){
@@ -288,7 +327,7 @@ function details(){
  Pickup:value("pickup"),Destination:mode==="transfer"?value("drop"):"As per itinerary",
  Date:scheduled.slice(0,10),Time:scheduled.slice(11),"Pickup timing":urgent?"Urgent · subject to availability":"",
  "Return pickup":returning()?value("rdate")+" "+value("rtime")+" UAE · reverse journey":"",
- Passengers:String(qty.pax),Luggage:qty.bags+(qty.bags===1?" bag":" bags"),
+ Passengers:String(qty.pax),Luggage:luggageRequest(),
  "Airport meet & greet":greet?"Free · "+value("sign"):"",
  "Child seat":Object.entries(seatLabels).filter(([id])=>qty[id]).map(([id,name])=>name+" × "+qty[id]).join(", "),
  "Seat charges":fee()?money(fee())+" at AED 35 each":"",
@@ -311,7 +350,14 @@ function showCars(){
    if(car){
      const info=document.createElement("small");info.className="qBenefit";
      info.textContent=category(car)+" · "+(airportPickup()?"60":"15")+" min free waiting";
-     b.append(info);
+     const guide=luggage(car,qty);
+     const space=document.createElement("small");space.className="qBenefit qBags";
+     space.append(icon("bags"),guide.label);
+     if(guide.check){
+       const flag=document.createElement("strong");flag.textContent=car[1]==="exeed-vx"?"Need more room? Try the Yukon XL or Mercedes-Benz Van.":"We’ll check the fit";
+       space.append(flag);
+     }
+     b.append(space,info);
    }b.setAttribute("aria-pressed",String(chosen===car));
    b.addEventListener("click",()=>{
      chosen=car;
@@ -343,6 +389,9 @@ function show(n,scroll=true){
   const target=$("selectedCar");target.replaceChildren();
   if(chosen){const img=new Image();img.src="/images/fleet/"+chosen[1]+".webp";img.alt="";target.append(img)}
   target.append(chosen?.[0]||"Help me choose");
+  const guide=luggage(chosen,qty);
+  bagNote.hidden=!chosen||!guide.check;
+  bagNote.textContent=bagNote.hidden?"":"We’ll check space for "+bagCount()+". Add bag sizes under special requests."+(chosen[1]==="exeed-vx"?" For more room, consider the GMC Yukon XL or Mercedes-Benz Van.":"");
  }
  if(step===4)renderReview();
  sync();
@@ -396,6 +445,14 @@ for(const link of document.querySelectorAll("a[data-fare]")){
      $("qCity").value="Dubai";$("hours").value="2";preset("hour");
    }else preset("transfer",link.dataset.fare);
  });
+}
+for(const card of document.querySelectorAll("#fleet .fleet-card")){
+ const car=models.find(c=>c[0]===card.querySelector(".model-name")?.textContent.trim());
+ const rate=card.querySelector(".day-rate");
+ if(!car||!rate)continue;
+ const space=document.createElement("div");space.className="fleet-bags";
+ space.append(icon("bags"),luggage(car).label);
+ rate.before(space);
 }
 for(const link of document.querySelectorAll(".fleet-quote,.day-rate")){
  const model=link.closest(".fleet-card")?.querySelector(".model-name,h4")?.textContent.trim();
