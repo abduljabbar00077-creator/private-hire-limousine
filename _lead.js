@@ -30,7 +30,13 @@ export async function handleLead(request,env) {
     const details=["New website quotation request (not a confirmed booking).","Contact: "+contact,"Pickup: "+pickup,"Destination: "+drop,urgent?"Urgent pickup requested, subject to availability":"Date/time (UAE): "+date+" "+time,"Passengers: "+pax];
     if(customerName)details.push("Name: "+customerName);
     for(const key of ["Service type","Duration","Tour package","Transfer type","Vehicle preference","Flight number","Luggage","Itinerary","Journey notes","Return pickup","Airport meet & greet","Child seat","Base fare","Seat charges","Estimated fare"]) {const value=field(key,800);if(value){details.push(key+": "+value);record[key]=value;}}
-    details.push("Source page: "+field("page",150),"The visitor expressly requested direct follow-up. Do not use for marketing.");
+    const quotePage=new Map([["/","Homepage"],["/abu-dhabi-airport-transfer/","Abu Dhabi airport transfers"]]).get(record.page.replace(/\/index\.html$/,"/").replace(/\/?$/,"/"));
+    if(quotePage){
+      const source=new Map([["instagram","Instagram"],["facebook","Facebook"],["google_business_profile","Google Business Profile"]]).get(field("leadSource",30))||"Unknown";
+      record.leadSource=source;record.quotePage=quotePage;
+      details.push("Found us via: "+source,"Quote page: "+quotePage);
+    }
+    details.push("Source page: "+record.page,"The visitor expressly requested direct follow-up. Do not use for marketing.");
     const jobs=[];
     if(env.PHL_INBOX)jobs.push(Promise.resolve().then(()=>inbox(env).enqueue(record)));
     if(emailReady(env))jobs.push(Promise.resolve().then(()=>env.LEAD_EMAIL.send({from:env.LEAD_FROM,to:env.LEAD_TO,subject:"New Private Hire Limousine quote enquiry",text:details.join("\n")})));
