@@ -15,6 +15,10 @@ export default {
     const url = new URL(request.url);
     if(url.pathname==="/api/lead")return handleLead(request,env);
     if(url.pathname==="/api/lead-sync")return handleSync(request,env);
+    if ((request.method === "GET" || request.method === "HEAD") &&
+        (url.pathname === "/guggenheim" || url.pathname === "/louvre-abu-dhabi")) {
+      return new Response(null, {status: 301, headers: {Location: url.pathname + "/" + url.search}});
+    }
     const response = await env.ASSETS.fetch(request);
     const contentType = response.headers.get("content-type") || "";
     if (!contentType.includes("text/html") || request.method==="HEAD" || (response.status>=300&&response.status<400)) return response;
