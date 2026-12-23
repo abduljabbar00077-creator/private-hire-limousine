@@ -19,6 +19,7 @@
       const value = String(data.get(name) || "").trim();
       if (value) lines.push(label + ": " + value);
     }
+    if(window.phlEnquirySource) lines.push("",window.phlEnquirySource.suffix);
     const target = new URL("https://wa.me/971508361599");
     target.searchParams.set("text", lines.join("\n"));
     window.location.assign(target.toString());

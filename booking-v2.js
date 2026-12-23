@@ -7,30 +7,7 @@ const track=event=>window.phlTrackEnquiry?.(event);
 const value=id=>$(id).value.trim();
 const label=id=>$(id).selectedOptions[0].textContent;
 const path=location.pathname;
-// Carry only named campaign channels on the two pilot pages; no browser storage.
-const quotePages=new Map([["/","Homepage"],["/abu-dhabi-airport-transfer/","Abu Dhabi airport transfers"]]);
-const channels=new Map([["instagram","Instagram"],["facebook","Facebook"],["google_business_profile","Google Business Profile"]]);
-const cleanPath=p=>p.replace(/\/index\.html$/,"/").replace(/\/?$/,"/");
-const quotePage=quotePages.get(cleanPath(path));
-const query=new URLSearchParams(location.search);
-const sourceCode=[query.get("utm_source"),query.get("phl_source")].map(v=>(v||"").trim().toLowerCase()).find(v=>channels.has(v))||"";
-const enquiryLabels=()=>quotePage?{"Found us via":channels.get(sourceCode)||"Unknown","Quote page":quotePage}:{};
-const addQuickLinkLabels=link=>{
- const url=new URL(link.href);
- if(url.origin!=="https://wa.me"||url.pathname!=="/971508361599")return;
- const current=url.searchParams.get("text")||"Hello Private Hire Limousine, I’d like a quote.";
- const base=current.replace(/\n\nFound us via: (?:Instagram|Facebook|Google Business Profile|Unknown)\nQuote page: (?:Homepage|Abu Dhabi airport transfers)$/,"");
- url.searchParams.set("text",base+"\n\n"+Object.entries(enquiryLabels()).map(([k,v])=>k+": "+v).join("\n"));
- link.href=url.href;
-};
-if(quotePage&&sourceCode)document.addEventListener("click",event=>{
- const link=event.target.closest?.("a[href]");
- if(!link||event.defaultPrevented)return;
- const next=new URL(link.href,location.href);
- if(next.origin!==location.origin||cleanPath(next.pathname)===cleanPath(path)||!quotePages.has(cleanPath(next.pathname)))return;
- if(!next.searchParams.has("utm_source"))next.searchParams.set("phl_source",sourceCode);
- link.href=next.href;
-});
+const enquiryLabels=()=>window.phlEnquirySource?.labels||{};
 const groupRates=[605,null,1500]; // Yukon XL and Mercedes-Benz Van
 const models=[
  // vehicle, image, Abu Dhabi to Dubai, two hours Dubai, 10h/400km
@@ -523,7 +500,6 @@ function whatsappURL(data){
 document.addEventListener("click",event=>{
  const link=event.target.closest?.('a[href^="https://wa.me/971508361599"]');
  if(!link||event.defaultPrevented||form.contains(link))return;
- if(quotePage)addQuickLinkLabels(link);
  if(link.matches("#tourWa,#tourWa2")){
    if(!chosen)return;
    const city=link.id==="tourWa"?"Abu Dhabi":"Dubai";
@@ -557,7 +533,7 @@ form.addEventListener("submit",async e=>{
    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),7000);
    let sent=false;
    try{
-     const response=await fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,customerName:$("phlLeadName")?.value.trim()||"",contact:value("phlLeadContact"),consent:true,website:value("website"),page:path,...(quotePage?{leadSource:sourceCode}:{})}),signal:ctrl.signal});
+     const response=await fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,customerName:$("phlLeadName")?.value.trim()||"",contact:value("phlLeadContact"),consent:true,website:value("website"),page:path,leadSource:window.phlEnquirySource?.code||""}),signal:ctrl.signal});
      sent=response.ok&&(await response.json()).ok===true;
    }catch{}finally{
      clearTimeout(timer);sending=false;submit.disabled=$("qBack").disabled=$("consent").disabled=$("phlLeadContact").disabled=false;

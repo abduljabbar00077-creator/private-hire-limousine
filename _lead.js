@@ -1,4 +1,30 @@
 import { DurableObject } from "cloudflare:workers";
+const quotePages=new Map(Object.entries({
+  "/": "Homepage",
+  "/abu-dhabi-airport-transfer/": "Abu Dhabi airport transfers",
+  "/dubai-airport-transfer/": "Dubai airport transfers",
+  "/abu-dhabi-limousine/": "Abu Dhabi chauffeur services",
+  "/dubai-limousine/": "Dubai chauffeur services",
+  "/dubai-to-abu-dhabi-limousine/": "Dubai–Abu Dhabi transfers",
+  "/abu-dhabi-full-day-tour/": "Abu Dhabi full-day tour",
+  "/dubai-full-day-tour/": "Dubai full-day tour",
+  "/plan-your-journey/": "Plan your journey",
+  "/abu-dhabi-event-transport/": "Abu Dhabi event transport",
+  "/contact/": "Contact"
+}));
+const channels=new Map(Object.entries({
+  "instagram": "Instagram",
+  "facebook": "Facebook",
+  "google_business_profile": "Google Business Profile",
+  "google": "Google",
+  "tiktok": "TikTok",
+  "getlisteduae": "GetListedUAE",
+  "uaeclick": "UAEClick",
+  "aioby": "Aioby",
+  "bing": "Bing",
+  "whatsapp": "WhatsApp",
+  "directory": "Business directory"
+}));
 // Only collect submissions with an affirmative request for direct follow-up.
 const emailReady = env => Boolean(env.LEAD_EMAIL?.send && env.LEAD_FROM && env.LEAD_TO);
 export const leadsEnabled = env => Boolean((emailReady(env)||env.PHL_INBOX) && env.LEAD_RATE_LIMITER?.limit && env.LEAD_CAPTURE_ENABLED === "true");
@@ -30,9 +56,9 @@ export async function handleLead(request,env) {
     const details=["New website quotation request (not a confirmed booking).","Contact: "+contact,"Pickup: "+pickup,"Destination: "+drop,urgent?"Urgent pickup requested, subject to availability":"Date/time (UAE): "+date+" "+time,"Passengers: "+pax];
     if(customerName)details.push("Name: "+customerName);
     for(const key of ["Service type","Duration","Tour package","Transfer type","Vehicle preference","Flight number","Luggage","Itinerary","Journey notes","Return pickup","Airport meet & greet","Child seat","Base fare","Seat charges","Estimated fare"]) {const value=field(key,800);if(value){details.push(key+": "+value);record[key]=value;}}
-    const quotePage=new Map([["/","Homepage"],["/abu-dhabi-airport-transfer/","Abu Dhabi airport transfers"]]).get(record.page.replace(/\/index\.html$/,"/").replace(/\/?$/,"/"));
+    const quotePage=quotePages.get(record.page.replace(/\/index\.html$/,"/").replace(/\/?$/,"/"));
     if(quotePage){
-      const source=new Map([["instagram","Instagram"],["facebook","Facebook"],["google_business_profile","Google Business Profile"]]).get(field("leadSource",30))||"Unknown";
+      const source=channels.get(field("leadSource",30))||"Unknown";
       record.leadSource=source;record.quotePage=quotePage;
       details.push("Found us via: "+source,"Quote page: "+quotePage);
     }

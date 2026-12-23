@@ -1,3 +1,82 @@
+// Enquiry attribution uses public channel codes only. No identifiers or storage.
+(()=>{
+"use strict";
+const quotePages=new Map(Object.entries({
+  "/": "Homepage",
+  "/abu-dhabi-airport-transfer/": "Abu Dhabi airport transfers",
+  "/dubai-airport-transfer/": "Dubai airport transfers",
+  "/abu-dhabi-limousine/": "Abu Dhabi chauffeur services",
+  "/dubai-limousine/": "Dubai chauffeur services",
+  "/dubai-to-abu-dhabi-limousine/": "Dubai–Abu Dhabi transfers",
+  "/abu-dhabi-full-day-tour/": "Abu Dhabi full-day tour",
+  "/dubai-full-day-tour/": "Dubai full-day tour",
+  "/plan-your-journey/": "Plan your journey",
+  "/abu-dhabi-event-transport/": "Abu Dhabi event transport",
+  "/contact/": "Contact"
+}));
+const channels=new Map(Object.entries({
+  "instagram": "Instagram",
+  "facebook": "Facebook",
+  "google_business_profile": "Google Business Profile",
+  "google": "Google",
+  "tiktok": "TikTok",
+  "getlisteduae": "GetListedUAE",
+  "uaeclick": "UAEClick",
+  "aioby": "Aioby",
+  "bing": "Bing",
+  "whatsapp": "WhatsApp",
+  "directory": "Business directory"
+}));
+
+const clean=p=>p.replace(/\/index\.html$/,"/").replace(/\/?$/,"/");
+const current=clean(location.pathname);
+const aliases=new Map([["ig","instagram"],["fb","facebook"],["gbp","google_business_profile"],["gmb","google_business_profile"]]);
+const query=new URLSearchParams(location.search);
+function channel(){
+  for(const key of ["utm_source","phl_source"]){
+    const raw=(query.get(key)||"").trim().toLowerCase();
+    const code=aliases.get(raw)||raw;
+    if(channels.has(code))return code;
+  }
+  if(!document.referrer)return "";
+  try{
+    const ref=new URL(document.referrer);
+    if(!["http:","https:"].includes(ref.protocol))return "";
+    const domains={"instagram.com":"instagram","facebook.com":"facebook","tiktok.com":"tiktok","google.com":"google","google.ae":"google","google.co.uk":"google","bing.com":"bing","getlisteduae.com":"getlisteduae","uaeclick.com":"uaeclick","aioby.com":"aioby"};
+    for(const [domain,code] of Object.entries(domains)){
+      if(ref.hostname===domain||ref.hostname.endsWith("."+domain))return code;
+    }
+  }catch{}
+  return "";
+}
+const code=channel();
+const page=quotePages.get(current)||(/^\/[a-z0-9-]{1,90}\/$/.test(current)?current:"Website");
+const labels={"Found us via":channels.get(code)||"Unknown","Quote page":page};
+const suffix=Object.entries(labels).map(([k,v])=>k+": "+v).join("\n");
+window.phlEnquirySource=Object.freeze({code,labels:Object.freeze(labels),suffix});
+function prepare(event){
+  const link=event.target.closest?.("a[href]");
+  if(!link||event.defaultPrevented||link.hasAttribute("download"))return;
+  let u;
+  try{u=new URL(link.href,location.href)}catch{return}
+  if(u.origin===location.origin){
+    if(!code||clean(u.pathname)===current||!/^\/(?:[a-z0-9-]+\/)?$/.test(clean(u.pathname))||u.searchParams.has("utm_source")||u.searchParams.has("phl_source"))return;
+    u.searchParams.set("phl_source",code);
+    link.href=u.href;
+    return;
+  }
+  const mail=u.protocol==="mailto:"&&u.pathname==="contact@privatehirelimousine.com";
+  if(!mail&&(u.origin!=="https://wa.me"||u.pathname!=="/971508361599"))return;
+  const key=mail?"body":"text";
+  const msg=u.searchParams.get(key)||(mail?"":"Hello Private Hire Limousine, I’d like a quote.");
+  if(msg.endsWith(suffix))return;
+  u.searchParams.set(key,msg+"\n\n"+suffix);
+  link.href=mail?u.href.replace(/\+/g,"%20"):u.href;
+}
+document.addEventListener("click",prepare,true);
+document.addEventListener("auxclick",prepare,true);
+})();
+
 (() => {
   "use strict";
   const ROOT = "/";
