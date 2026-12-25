@@ -12,6 +12,8 @@ const quotePages=new Map(Object.entries({
   "/dubai-full-day-tour/": "Dubai full-day tour",
   "/plan-your-journey/": "Plan your journey",
   "/abu-dhabi-event-transport/": "Abu Dhabi event transport",
+  "/corporate-chauffeur/": "Corporate chauffeur services",
+  "/travel-partners/": "Hotel and travel partnerships",
   "/contact/": "Contact"
 }));
 const channels=new Map(Object.entries({

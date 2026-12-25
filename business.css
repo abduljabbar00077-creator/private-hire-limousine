@@ -1,0 +1,26 @@
+body{margin:0;background:#f7f6f2}
+.business{font:17px/1.55 "DM Sans",Arial,sans-serif;color:#11243e;padding-bottom:48px}
+.business *{box-sizing:border-box}
+.business a{color:#245471;text-underline-offset:4px}
+.business .wrap{width:min(1100px,90%);margin:auto}
+.business .intro{color:white;background:#0b1b36}
+.business .intro .wrap,.business .split{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;padding:54px 0}
+.business img{width:100%;height:clamp(260px,30vw,390px);object-fit:cover;border-radius:16px}
+.business small{color:#ebca8d;font-size:13px;letter-spacing:.13em;font-weight:bold;text-transform:uppercase}
+.business h1,.business h2{font:normal clamp(36px,4.6vw,62px)/1.08 Georgia,serif;margin:16px 0}
+.business h2{font-size:clamp(30px,3vw,42px)}
+.business h3{font-size:20px;margin:0 0 6px}
+.business p{margin:0 0 18px}
+.business .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.business .actions a,.business button{display:inline-block;border-radius:10px;background:#edce92;color:#10203a;padding:14px 18px;text-decoration:none;font:700 16px/1.35 Arial,sans-serif;cursor:pointer;border:1px solid #edce92;text-align:center}
+.business .actions a+ a{background:transparent;color:white}
+.business .split{align-items:start}
+.business article{border-top:1px solid #d8d3c8;padding-top:20px;margin-top:22px}
+.business #enquiry{scroll-margin-top:95px;background:white;border:1px solid #e1ded6;border-radius:18px;padding:clamp(18px,3vw,38px);box-shadow:0 12px 34px #11243e09}
+.business #enquiry h2{margin-top:0}
+.business label{display:block;font-weight:600;margin:14px 0}
+.business :is(input,select,textarea){display:block;width:100%;padding:12px;margin-top:4px;font:400 16px/1.4 Arial,sans-serif;border:1px solid #98a4b2;background:white;color:#11243e;border-radius:8px}
+.business button{width:100%;color:white;background:#126049;border-color:#126049}
+.business .note{font-size:15px;margin:14px 0}
+.business :is(button,a):hover{text-decoration:underline}
+@media(max-width:780px){.business .intro .wrap,.business .split{grid-template-columns:100%;gap:26px;padding:32px 0}.business img{height:185px}.business .actions a{flex:1 1 140px;padding:14px 10px}.business #enquiry{grid-row:1}.business{overflow-wrap:anywhere}}
