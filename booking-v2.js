@@ -286,6 +286,7 @@ async function requestDrive(){
  }
 }
 function sync(){
+ if($("journeyHint"))$("journeyHint").hidden=mode!=="transfer"||![$("pickup"),$("drop")].some(el=>el.dataset.journeyDefault===el.value&&!isAirport(el.value));
  if(mode==="transfer")syncRoutes();
  for(const b of all("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
  for(const a of document.querySelectorAll("[data-tour-car]")){
@@ -419,7 +420,8 @@ for(const b of all("[data-mode]"))b.onclick=()=>{mode=b.dataset.mode;service="";
 form.addEventListener("input",()=>track("quote_started"),{once:true});
 function update(e){
  e.target.setCustomValidity?.("");
- if(["pickup","drop"].includes(e.target.id)){infer();service=""}
+ if(["pickup","drop"].includes(e.target.id)){infer();service="";delete e.target.dataset.journeyDefault}
+
  if(e.target.id==="qRoute")$("qTransfer").open=false;
  sync();
 }
@@ -444,6 +446,28 @@ else if(path.includes("dubai-to-abu-dhabi-limousine"))preset("transfer","reverse
 else if(path.includes("abu-dhabi-limousine"))$("qCity").value="Abu Dhabi";
 for(const link of document.querySelectorAll("[data-tour-car]")){
  link.addEventListener("click",()=>preset("day",path.includes("abu-dhabi")?"auh":"dub",link.dataset.tourCar));
+}
+// Keep matching addresses, but ask before replacing a visitor's own trip.
+for(const link of document.querySelectorAll(".journey-card [data-from]")){
+ link.addEventListener("click",event=>{
+  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  const {from,to}=link.dataset;
+  const fields=[[$("pickup"),from],[$("drop"),to]];
+  const edited=fields.some(([el,text])=>el.value.trim()&&el.value!==text&&el.value!==el.dataset.journeyDefault);
+  if(sending||(edited&&!confirm("Replace the pickup and drop-off with "+from+" → "+to+"?"))){
+   event.preventDefault();event.stopPropagation();return;
+  }
+  for(const [el,text] of fields){
+   if(el.value===text)continue;
+   el.value=text;
+   el.dataset.journeyDefault=text;
+   delete el.dataset.placeId;
+   delete el.dataset.placeLabel;
+   el.setCustomValidity("");
+  }
+  preset("transfer",addressRoute());
+
+ });
 }
 for(const link of document.querySelectorAll("a[data-fare]")){
  link.addEventListener("click",()=>{
