@@ -345,10 +345,17 @@ function details(){
  };
  return Object.fromEntries(Object.entries(data).filter(([,v])=>v));
 }
+// Use the active trip fare. For equal or unavailable fares, follow the fleet's day-rate order.
+function vehiclesByFare(){
+ const priced=models.map(car=>({car,price:basePrice(car)??Infinity}));
+ priced.sort((a,b)=>a.price-b.price || a.car[4]-b.car[4]);
+ return priced.map(entry=>entry.car);
+}
 function showCars(){
  $("qCars").replaceChildren();
- for(const car of [null,...models]){
+ for(const car of [...vehiclesByFare(),null]){
    const b=document.createElement("button");b.type="button";b.dataset.type=category(car);
+   if(!car)b.className="qChoose";
    if(car){
      const img=new Image();img.src="/images/fleet/"+car[1]+".webp";img.alt="";img.width=512;img.height=341;b.append(img);
    }

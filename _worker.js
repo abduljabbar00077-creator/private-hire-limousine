@@ -24,7 +24,7 @@ export default {
     if (!contentType.includes("text/html") || request.method==="HEAD" || (response.status>=300&&response.status<400)) return response;
     const html = await response.text();
     const key = env.GOOGLE_MAPS_API_KEY || "";
-    let updatedHtml = html.replaceAll("__GOOGLE_MAPS_API_KEY__", key).replaceAll('src="/nav.js"','src="/nav.js?v=4"').replaceAll('src="/booking-v2.js"','src="/booking-v2.js?v=4"').replaceAll('src="/abu-dhabi-event-transport/quote.js"','src="/abu-dhabi-event-transport/quote.js?v=4"');
+    let updatedHtml = html.replaceAll("__GOOGLE_MAPS_API_KEY__", key).replaceAll('src="/nav.js"','src="/nav.js?v=4"').replaceAll('src="/booking-v2.js"','src="/booking-v2.js?v=prices1"').replaceAll('href="/booking-v2.css"','href="/booking-v2.css?v=prices1"').replaceAll('src="/abu-dhabi-event-transport/quote.js"','src="/abu-dhabi-event-transport/quote.js?v=4"');
     // Keep the typography local; remove Google Fonts stylesheet and preconnect links.
     updatedHtml = updatedHtml.replace(/<link\b[^>]*\bhref=["\']https:\/\/fonts\.(?:googleapis|gstatic)\.com[^"\']*["\'][^>]*>/gi,"");
     const analyticsId = String(env.GA4_MEASUREMENT_ID || "").trim();
